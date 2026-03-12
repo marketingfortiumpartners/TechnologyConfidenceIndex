@@ -1,0 +1,426 @@
+FORTIUM CIO CALCULATOR - HUBSPOT WORKFLOW SETUP GUIDE
+====================================================
+
+This guide will help you set up automatic email notifications to:
+• lauren.hall@fortiumpartners.com
+• ed.valdez@fortiumpartners.com
+
+These notifications will be sent automatically when:
+1. A user completes the contact form fields (before calculating)
+2. A user completes the full calculation
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE CUSTOM PROPERTIES IN HUBSPOT
+═══════════════════════════════════════════════════════════════════
+
+Before creating workflows, you need to create custom contact properties to store calculator data.
+
+Go to: Settings → Properties → Contact Properties → Create Property
+
+Create these 18 custom properties:
+
+┌─────────────────────────────────────────────────────────────────┐
+│ BASIC TRACKING PROPERTIES                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ Property 1: CIO Calculator Status                               │
+│ - Internal Name: cio_calc_status                                │
+│ - Label: CIO Calculator Status                                  │
+│ - Field Type: Single-line text                                  │
+│ - Values: "form_filled" or "completed"                          │
+│                                                                   │
+│ Property 2: CIO Calculator Form Filled Date                     │
+│ - Internal Name: cio_calc_form_filled_date                      │
+│ - Label: CIO Calculator Form Filled Date                        │
+│ - Field Type: Date picker                                       │
+│                                                                   │
+│ Property 3: CIO Calculator Completed Date                       │
+│ - Internal Name: cio_calc_completed_date                        │
+│ - Label: CIO Calculator Completed Date                          │
+│ - Field Type: Date picker                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMPANY INFORMATION PROPERTIES                                   │
+├─────────────────────────────────────────────────────────────────┤
+│ Property 4: CIO Calc Revenue Range                              │
+│ - Internal Name: cio_calc_revenue_range                         │
+│ - Label: CIO Calc Revenue Range                                 │
+│ - Field Type: Single-line text                                  │
+│                                                                   │
+│ Property 5: CIO Calc Employee Count                             │
+│ - Internal Name: cio_calc_employee_count                        │
+│ - Label: CIO Calc Employee Count                                │
+│ - Field Type: Number                                            │
+│                                                                   │
+│ Property 6: CIO Calc Industry                                   │
+│ - Internal Name: cio_calc_industry                              │
+│ - Label: CIO Calc Industry                                      │
+│ - Field Type: Single-line text                                  │
+│                                                                   │
+│ Property 7: CIO Calc Ownership                                  │
+│ - Internal Name: cio_calc_ownership                             │
+│ - Label: CIO Calc Ownership                                     │
+│ - Field Type: Single-line text                                  │
+│                                                                   │
+│ Property 8: CIO Calc Persona                                    │
+│ - Internal Name: cio_calc_persona                               │
+│ - Label: CIO Calc Persona/Role                                  │
+│ - Field Type: Single-line text                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CALCULATION RESULT PROPERTIES                                    │
+├─────────────────────────────────────────────────────────────────┤
+│ Property 9: CIO Calc Total Cost                                 │
+│ - Internal Name: cio_calc_total_cost                            │
+│ - Label: CIO Calc Total Cost                                    │
+│ - Field Type: Number                                            │
+│ - Format: Currency (USD)                                        │
+│                                                                   │
+│ Property 10: CIO Calc Low Estimate                              │
+│ - Internal Name: cio_calc_low_estimate                          │
+│ - Label: CIO Calc Low Estimate                                  │
+│ - Field Type: Number                                            │
+│ - Format: Currency (USD)                                        │
+│                                                                   │
+│ Property 11: CIO Calc High Estimate                             │
+│ - Internal Name: cio_calc_high_estimate                         │
+│ - Label: CIO Calc High Estimate                                 │
+│ - Field Type: Number                                            │
+│ - Format: Currency (USD)                                        │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ BREAKDOWN PROPERTIES (7 Impact Categories)                       │
+├─────────────────────────────────────────────────────────────────┤
+│ Property 12: CIO Calc Revenue Drag                              │
+│ - Internal Name: cio_calc_revenue_drag                          │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 13: CIO Calc Operational Cost                          │
+│ - Internal Name: cio_calc_operational_cost                      │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 14: CIO Calc Executive Distraction                     │
+│ - Internal Name: cio_calc_exec_distraction                      │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 15: CIO Calc Talent Churn                              │
+│ - Internal Name: cio_calc_talent_churn                          │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 16: CIO Calc Unfilled Roles                            │
+│ - Internal Name: cio_calc_unfilled_roles                        │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 17: CIO Calc Failed Projects                           │
+│ - Internal Name: cio_calc_failed_projects                       │
+│ - Field Type: Number / Format: Currency (USD)                   │
+│                                                                   │
+│ Property 18: CIO Calc Strategic Risk                            │
+│ - Internal Name: cio_calc_strategic_risk                        │
+│ - Field Type: Number / Format: Currency (USD)                   │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ TERRITORY ROUTING PROPERTY                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ Property 19: CIO Calc Managing Partner                          │
+│ - Internal Name: cio_calc_managing_partner                      │
+│ - Label: CIO Calc Managing Partner                              │
+│ - Field Type: Single-line text                                  │
+│ - Stores: Managing partner email based on territory             │
+└─────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 2: CREATE WORKFLOW #1 - FORM FILLED NOTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+This workflow sends an email when someone fills out the form but hasn't 
+yet clicked "Calculate Cost of Inaction"
+
+Go to: Automation → Workflows → Create Workflow
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW CONFIGURATION                                           │
+├─────────────────────────────────────────────────────────────────┤
+│ Name: CIO Calculator - Form Filled Notification                 │
+│ Type: Contact-based                                             │
+│ Enrollment Trigger:                                             │
+│   - Property: CIO Calculator Status                             │
+│   - Is equal to: form_filled                                    │
+│   - Re-enrollment: Disabled (send once per contact)            │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW ACTION: SEND INTERNAL EMAIL                            │
+├─────────────────────────────────────────────────────────────────┤
+│ Send to:                                                         │
+│   - lauren.hall@fortiumpartners.com                             │
+│   - ed.valdez@fortiumpartners.com                               │
+│                                                                   │
+│ Subject: CIO Calculator - Form Filled by {{contact.firstname}}  │
+│         {{contact.lastname}}                                     │
+│                                                                   │
+│ Email Body Template:                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+EMAIL TEMPLATE FOR WORKFLOW #1:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: CIO Calculator - Form Filled by {{contact.firstname}} {{contact.lastname}}
+
+Hi Lauren and Ed,
+
+A prospect has filled out the CIO Calculator contact form but has 
+NOT yet completed the calculation.
+
+CONTACT INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:     {{contact.firstname}} {{contact.lastname}}
+Email:    {{contact.email}}
+Company:  {{contact.company}}
+State:    {{contact.state}}
+Role:     {{contact.jobtitle}}
+
+COMPANY INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Revenue Range:  {{contact.cio_calc_revenue_range}}
+Employees:      {{contact.cio_calc_employee_count}}
+Industry:       {{contact.cio_calc_industry}}
+Ownership:      {{contact.cio_calc_ownership}}
+
+STATUS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Form filled but calculation NOT completed yet.
+This may indicate the prospect needs assistance or has questions.
+
+Form Filled: {{contact.cio_calc_form_filled_date}}
+
+View contact in HubSpot:
+{{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This is an automated notification from the CIO Calculator.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 3: CREATE WORKFLOW #2 - CALCULATION COMPLETED NOTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+This workflow sends an email when someone completes the full calculation
+
+Go to: Automation → Workflows → Create Workflow
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW CONFIGURATION                                           │
+├─────────────────────────────────────────────────────────────────┤
+│ Name: CIO Calculator - Calculation Completed Notification       │
+│ Type: Contact-based                                             │
+│ Enrollment Trigger:                                             │
+│   - Property: CIO Calculator Status                             │
+│   - Is equal to: completed                                      │
+│   - Re-enrollment: Disabled (send once per contact)            │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW ACTIONS (3 emails)                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ Action 1: Send email to Lauren & Ed                             │
+│ Action 2: Send email to Managing Partner (territory-based)      │
+│ Action 3: Send email to marketing@fortiumpartners.com           │
+└─────────────────────────────────────────────────────────────────┘
+
+EMAIL TEMPLATE FOR ACTION 1 (Lauren & Ed):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: CIO Calculator COMPLETED - {{contact.firstname}} {{contact.lastname}} - ${{contact.cio_calc_total_cost}}
+
+Hi Lauren and Ed,
+
+A prospect has completed the CIO Calculator assessment!
+
+CONTACT INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:     {{contact.firstname}} {{contact.lastname}}
+Email:    {{contact.email}}
+Company:  {{contact.company}}
+State:    {{contact.state}}
+Role:     {{contact.jobtitle}}
+
+Industry:       {{contact.cio_calc_industry}}
+Revenue Range:  {{contact.cio_calc_revenue_range}}
+Employees:      {{contact.cio_calc_employee_count}}
+Ownership:      {{contact.cio_calc_ownership}}
+
+CALCULATION RESULTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Annual Impact:  ${{contact.cio_calc_total_cost}}
+Low Estimate:         ${{contact.cio_calc_low_estimate}}
+High Estimate:        ${{contact.cio_calc_high_estimate}}
+
+IMPACT BREAKDOWN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Revenue Growth Drag:       ${{contact.cio_calc_revenue_drag}}
+Operational Inefficiency:  ${{contact.cio_calc_operational_cost}}
+Executive Distraction:     ${{contact.cio_calc_exec_distraction}}
+Talent Churn:              ${{contact.cio_calc_talent_churn}}
+Unfilled Critical Roles:   ${{contact.cio_calc_unfilled_roles}}
+Failed Initiatives:        ${{contact.cio_calc_failed_projects}}
+Strategic Risk Exposure:   ${{contact.cio_calc_strategic_risk}}
+
+TERRITORY ASSIGNMENT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Managing Partner: {{contact.cio_calc_managing_partner}}
+
+TIMELINE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Form Filled:    {{contact.cio_calc_form_filled_date}}
+Calc Completed: {{contact.cio_calc_completed_date}}
+
+View contact in HubSpot:
+{{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This is an automated notification from the CIO Calculator.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EMAIL TEMPLATE FOR ACTION 2 (Managing Partner):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Send to: {{contact.cio_calc_managing_partner}}
+
+Subject: New CIO Calculator Lead - {{contact.company}} (${{contact.cio_calc_total_cost}} annual impact)
+
+Hi,
+
+You have a new lead from the CIO Calculator in your territory ({{contact.state}}).
+
+CONTACT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{{contact.firstname}} {{contact.lastname}}
+{{contact.jobtitle}}
+{{contact.company}}
+{{contact.email}}
+
+KEY METRICS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Annual Impact: ${{contact.cio_calc_total_cost}}
+Industry: {{contact.cio_calc_industry}}
+Revenue: {{contact.cio_calc_revenue_range}}
+
+This prospect is hot - they've completed the full assessment.
+
+View in HubSpot: {{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 4: INSTALL HUBSPOT TRACKING CODE (if not already installed)
+═══════════════════════════════════════════════════════════════════
+
+The calculator uses HubSpot's tracking code to send data automatically.
+
+Go to: Settings → Tracking & Analytics → Tracking Code
+
+Copy the tracking code and ensure it's installed on your website:
+• Should be in the <head> section of every page
+• If using HubSpot CMS, this is already done automatically
+• Verify at the bottom of the tracking page: "Installed on X pages"
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 5: TEST THE INTEGRATION
+═══════════════════════════════════════════════════════════════════
+
+1. Open the test version of the calculator
+2. Open browser console (F12 → Console tab)
+3. Fill out the contact form fields
+4. Watch console for: "📧 FORM PROGRESS - Ready for HubSpot Workflow"
+5. Complete the calculation
+6. Watch console for: "📧 CALCULATION COMPLETE - Ready for HubSpot Workflow"
+7. Check HubSpot contact record to see properties populated
+8. Verify workflows triggered and emails sent
+
+═══════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+ISSUE: Properties not showing in HubSpot
+→ Make sure all 19 custom properties are created with exact internal names
+→ Check that HubSpot tracking code is installed on the page
+
+ISSUE: Workflows not triggering
+→ Verify workflow enrollment trigger matches property value exactly
+→ Check workflow is turned ON (not draft)
+→ Test with a fresh contact (not one that already enrolled)
+
+ISSUE: Emails not sending
+→ Check email recipients are valid
+→ Verify you have permission to send internal emails in HubSpot
+→ Check workflow history for error messages
+
+ISSUE: Console shows "HubSpot tracking code not detected"
+→ Install HubSpot tracking code on your website
+→ For HubSpot CMS pages, tracking is automatic
+→ For external pages, add tracking code to <head>
+
+═══════════════════════════════════════════════════════════════════
+
+CONTACT PROPERTY REFERENCE
+═══════════════════════════════════════════════════════════════════
+
+Use these tokens in your workflow emails:
+
+Standard Properties:
+{{contact.firstname}}
+{{contact.lastname}}
+{{contact.email}}
+{{contact.company}}
+{{contact.state}}
+{{contact.jobtitle}}
+{{contact.link}}
+
+Custom Calculator Properties:
+{{contact.cio_calc_status}}
+{{contact.cio_calc_form_filled_date}}
+{{contact.cio_calc_completed_date}}
+{{contact.cio_calc_revenue_range}}
+{{contact.cio_calc_employee_count}}
+{{contact.cio_calc_industry}}
+{{contact.cio_calc_ownership}}
+{{contact.cio_calc_persona}}
+{{contact.cio_calc_total_cost}}
+{{contact.cio_calc_low_estimate}}
+{{contact.cio_calc_high_estimate}}
+{{contact.cio_calc_revenue_drag}}
+{{contact.cio_calc_operational_cost}}
+{{contact.cio_calc_exec_distraction}}
+{{contact.cio_calc_talent_churn}}
+{{contact.cio_calc_unfilled_roles}}
+{{contact.cio_calc_failed_projects}}
+{{contact.cio_calc_strategic_risk}}
+{{contact.cio_calc_managing_partner}}
+
+═══════════════════════════════════════════════════════════════════
+
+ESTIMATED SETUP TIME
+═══════════════════════════════════════════════════════════════════
+
+• Create 19 custom properties: 15-20 minutes
+• Create Workflow #1 (Form Filled): 10 minutes
+• Create Workflow #2 (Calculation Complete): 15 minutes
+• Test integration: 10 minutes
+• Total: ~50-60 minutes
+
+═══════════════════════════════════════════════════════════════════
+
+Need help? Check the browser console (F12) for detailed logging of
+all data being sent to HubSpot. All notification data is logged there.
+
+═══════════════════════════════════════════════════════════════════

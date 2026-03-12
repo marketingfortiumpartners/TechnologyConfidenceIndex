@@ -1,0 +1,1638 @@
+<!-- Fortium CIO Calculator - HubSpot CMS Compatible - UPDATED VERSION -->
+<!-- Paste this entire code into a Custom HTML Module in HubSpot -->
+
+<!-- Google Fonts - Noto Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div id="fortium-cio-calculator-app">
+    <style>
+        /* Scoped styles for Fortium CIO Calculator - Updated with Fortium Brand Colors */
+        #fortium-cio-calculator-app * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #fortium-cio-calculator-app {
+            font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        #fortium-cio-calculator-app .calculator-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        #fortium-cio-calculator-app .calculator-header {
+            background: #f6f8f9;
+            padding: 60px 40px 40px 40px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        #fortium-cio-calculator-app .calculator-header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        #fortium-cio-calculator-app .calculator-header p {
+            font-size: 1.2em;
+            color: #666666;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        #fortium-cio-calculator-app .executive-brief {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #f6f8f9 0%, #ffffff 100%);
+            border-left: 4px solid #2046b5;
+            border-radius: 6px;
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+        }
+
+        #fortium-cio-calculator-app .executive-brief strong {
+            color: #2046b5;
+            font-weight: 700;
+        }
+
+        #fortium-cio-calculator-app .executive-brief em {
+            font-style: italic;
+            color: #666;
+            font-size: 0.95em;
+            display: block;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        #fortium-cio-calculator-app .privacy-notice {
+            font-size: 0.8em;
+            color: #2046b5;
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            line-height: 1.6;
+            padding: 15px 20px;
+            background: #f0f5ff;
+            border-radius: 4px;
+            border: 1px solid #a6bfff;
+            text-align: left;
+        }
+
+        #fortium-cio-calculator-app .privacy-notice a {
+            color: #2046b5;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        #fortium-cio-calculator-app .privacy-notice a:hover {
+            color: #083161;
+        }
+
+        #fortium-cio-calculator-app .calculator-content {
+            padding: 60px 40px;
+            background: #ffffff;
+        }
+
+        #fortium-cio-calculator-app .section {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        #fortium-cio-calculator-app .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2046b5;
+        }
+
+        #fortium-cio-calculator-app .subsection-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #083161;
+            margin: 30px 0 20px 0;
+        }
+
+        #fortium-cio-calculator-app .form-group {
+            margin-bottom: 25px;
+        }
+
+        #fortium-cio-calculator-app .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #083161;
+            font-size: 1em;
+        }
+
+        #fortium-cio-calculator-app input[type="number"],
+        #fortium-cio-calculator-app input[type="text"],
+        #fortium-cio-calculator-app input[type="email"],
+        #fortium-cio-calculator-app select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: 'Noto Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        #fortium-cio-calculator-app input:focus,
+        #fortium-cio-calculator-app select:focus {
+            outline: none;
+            border-color: #2046b5;
+            box-shadow: 0 0 0 3px rgba(32, 70, 181, 0.1);
+        }
+
+        #fortium-cio-calculator-app .tech-spend-section {
+            background: #f6f8f9;
+            border: 2px solid #2046b5;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        #fortium-cio-calculator-app .tech-spend-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2046b5;
+            margin-bottom: 20px;
+        }
+
+        #fortium-cio-calculator-app .radio-option {
+            margin: 20px 0;
+        }
+
+        #fortium-cio-calculator-app .radio-option input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        #fortium-cio-calculator-app .radio-option label {
+            font-weight: 500;
+            cursor: pointer;
+            color: #083161;
+        }
+
+        #fortium-cio-calculator-app .input-field {
+            margin-left: 30px;
+            margin-top: 12px;
+        }
+
+        #fortium-cio-calculator-app .feedback-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            display: none;
+        }
+
+        #fortium-cio-calculator-app .info-tooltip {
+            background: #f0f5ff;
+            border-left: 4px solid #2046b5;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        #fortium-cio-calculator-app .info-tooltip strong {
+            color: #2046b5;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #fortium-cio-calculator-app .info-tooltip ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        #fortium-cio-calculator-app .calculate-btn {
+            background: #2046b5;
+            color: #ffffff;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            font-family: 'Noto Sans', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #fortium-cio-calculator-app .calculate-btn:hover {
+            background: #083161;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(32, 70, 181, 0.3);
+        }
+
+        #fortium-cio-calculator-app .pdf-download-btn {
+            background: #15d16c;
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            font-family: 'Noto Sans', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #fortium-cio-calculator-app .pdf-download-btn:hover {
+            background: #2ae280;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21, 209, 108, 0.3);
+        }
+
+        #fortium-cio-calculator-app .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #fortium-cio-calculator-app .modal-content {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        #fortium-cio-calculator-app .modal-header {
+            margin-bottom: 25px;
+        }
+
+        #fortium-cio-calculator-app .modal-header h2 {
+            font-size: 1.8em;
+            color: #083161;
+            margin-bottom: 10px;
+        }
+
+        #fortium-cio-calculator-app .modal-header p {
+            color: #666666;
+            font-size: 1.05em;
+        }
+
+        #fortium-cio-calculator-app .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 2em;
+            color: #666666;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        #fortium-cio-calculator-app .results {
+            display: none;
+            margin-top: 60px;
+        }
+
+        #fortium-cio-calculator-app .results-header {
+            background: linear-gradient(135deg, #2046b5 0%, #083161 100%);
+            color: #ffffff;
+            padding: 50px 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        #fortium-cio-calculator-app .results-header h2 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        #fortium-cio-calculator-app .cost-display {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 25px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #fortium-cio-calculator-app .expected-cost {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-top: 15px;
+        }
+
+        #fortium-cio-calculator-app .budget-analysis {
+            background: #f6f8f9;
+            border: 2px solid #2046b5;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        #fortium-cio-calculator-app .budget-analysis h3 {
+            color: #2046b5;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #fortium-cio-calculator-app .budget-analysis p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #083161;
+        }
+
+        #fortium-cio-calculator-app .breakdown {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        #fortium-cio-calculator-app .breakdown h3 {
+            color: #083161;
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        #fortium-cio-calculator-app .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.05em;
+        }
+
+        #fortium-cio-calculator-app .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        #fortium-cio-calculator-app .breakdown-label {
+            color: #666666;
+            font-weight: 500;
+        }
+
+        #fortium-cio-calculator-app .breakdown-value {
+            color: #083161;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        #fortium-cio-calculator-app .breakdown-total {
+            background: #2046b5;
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+
+        #fortium-cio-calculator-app .key-message {
+            background: #f6f8f9;
+            border-left: 4px solid #2046b5;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.3em;
+            font-style: italic;
+            color: #083161;
+            font-weight: 600;
+            margin: 40px 0;
+            line-height: 1.6;
+        }
+
+        #fortium-cio-calculator-app .results-disclaimer {
+            font-size: 0.85em;
+            color: #2046b5;
+            line-height: 1.6;
+            padding: 20px;
+            background: #f0f5ff;
+            border-radius: 4px;
+            border: 1px solid #a6bfff;
+            margin: 20px 0;
+            text-align: left;
+            page-break-inside: avoid;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution {
+            background: #ffffff;
+            border: 2px solid #2046b5;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 40px 0;
+            page-break-inside: avoid;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution h3 {
+            color: #2046b5;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution .pricing {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 15px;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution ul {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        #fortium-cio-calculator-app .fortium-solution li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #15d16c;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        #fortium-cio-calculator-app .roi-display {
+            background: #f6f8f9;
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 25px;
+        }
+
+        #fortium-cio-calculator-app .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        #fortium-cio-calculator-app .roi-item {
+            text-align: center;
+        }
+
+        #fortium-cio-calculator-app .roi-label {
+            font-size: 0.95em;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+
+        #fortium-cio-calculator-app .roi-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2046b5;
+        }
+
+        #fortium-cio-calculator-app .cta-section {
+            background: linear-gradient(135deg, #083161 0%, #000000 100%);
+            color: #ffffff;
+            padding: 50px 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        #fortium-cio-calculator-app .cta-section h3 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #fortium-cio-calculator-app .cta-section p {
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        #fortium-cio-calculator-app .cta-button {
+            display: inline-block;
+            background: #2046b5;
+            color: #ffffff;
+            padding: 18px 45px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #fortium-cio-calculator-app .cta-button:hover {
+            background: #15d16c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(32, 70, 181, 0.4);
+        }
+
+        #fortium-cio-calculator-app .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        #fortium-cio-calculator-app .comparison-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        #fortium-cio-calculator-app .comparison-above {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        #fortium-cio-calculator-app .comparison-inline {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        #fortium-cio-calculator-app .comparison-below {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        #fortium-cio-calculator-app .comparison-default {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        #fortium-cio-calculator-app .fortium-footer {
+            background: #083161;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 0.95em;
+        }
+
+        #fortium-cio-calculator-app .fortium-footer a {
+            color: #a6bfff;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        #fortium-cio-calculator-app .fortium-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Print-specific styles for PDF generation */
+        @media print {
+            #fortium-cio-calculator-app {
+                background: white;
+                font-size: 12pt;
+            }
+            
+            #fortium-cio-calculator-app .calculator-header,
+            #fortium-cio-calculator-app .calculator-content form,
+            #fortium-cio-calculator-app .calculate-btn,
+            #fortium-cio-calculator-app .pdf-download-btn,
+            #fortium-cio-calculator-app .modal-overlay {
+                display: none !important;
+            }
+            
+            #fortium-cio-calculator-app .results {
+                display: block !important;
+                margin-top: 0;
+            }
+            
+            #fortium-cio-calculator-app .results-disclaimer,
+            #fortium-cio-calculator-app .fortium-solution,
+            #fortium-cio-calculator-app .cta-section {
+                page-break-inside: avoid;
+            }
+            
+            #fortium-cio-calculator-app .breakdown,
+            #fortium-cio-calculator-app .budget-analysis {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #fortium-cio-calculator-app .calculator-header {
+                padding: 40px 20px;
+            }
+
+            #fortium-cio-calculator-app .calculator-header h1 {
+                font-size: 1.8em;
+            }
+
+            #fortium-cio-calculator-app .calculator-content {
+                padding: 40px 20px;
+            }
+
+            #fortium-cio-calculator-app .section {
+                padding: 25px 20px;
+            }
+
+            #fortium-cio-calculator-app .cost-display {
+                font-size: 2em;
+            }
+
+            #fortium-cio-calculator-app .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            #fortium-cio-calculator-app .roi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #fortium-cio-calculator-app .modal-content {
+                padding: 25px;
+            }
+        }
+    </style>
+
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>Cost of Not Having a Fractional/Interim CIO Calculator</h1>
+            <p>Quantify the Hidden Cost of Technology Leadership Gaps</p>
+            
+            <div class="executive-brief">
+                <strong>Executive Brief:</strong> This calculator translates technology leadership gaps into quantifiable business impact:
+                <ul style="margin: 15px 0 15px 30px; padding: 0;">
+                    <li style="margin: 8px 0; color: #083161;">revenue at risk,</li>
+                    <li style="margin: 8px 0; color: #083161;">operational drag,</li>
+                    <li style="margin: 8px 0; color: #083161;">talent attrition, and</li>
+                    <li style="margin: 8px 0; color: #083161;">enterprise value erosion.</li>
+                </ul>
+                Based on extensive industry research and best practices, it reveals that 60%+ of cybersecurity and technology failures stem from governance/leadership gaps - not tooling deficits. For CEOs managing execution risk, CHROs navigating talent retention challenges, and PE Operating Partners protecting portfolio value, this assessment provides board-ready insights into the financial exposure created when technology decisions lack executive ownership.
+            </div>
+            
+            <div class="privacy-notice">
+                <strong>Privacy Notice:</strong> By using this calculator, you acknowledge and agree to these terms. You agree to voluntarily provide financial data for this calculator. The data you enter is being collected from you and is only to be used by you for your own business evaluation purposes. The calculator is designed to provide you an illustrative example of potential cost savings for your business. Only you will have access to the data you input and the results generated. Fortium Partners LP will not see, collect, store, or use your personally identifiable data, except as may be necessary for the technical operation of the calculator. By using this calculator, you represent that you have the authority to provide the data entered and that such data does not violate any confidentiality obligations or third-party rights. For complete information about our data practices, please review our <a href="https://www.fortiumpartners.com/privacy-policy" target="_blank">Privacy Policy</a>.
+            </div>
+        </div>
+
+        <div class="calculator-content">
+            <form id="fortiumCalculatorForm">
+                <div class="section">
+                    <h2 class="section-title">Section 1: About You</h2>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumFirstName">First Name *</label>
+                            <input type="text" id="fortiumFirstName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumLastName">Last Name *</label>
+                            <input type="text" id="fortiumLastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fortiumEmail">Business Email *</label>
+                        <input type="email" id="fortiumEmail" required>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumOrgName">Org/Business Name *</label>
+                            <input type="text" id="fortiumOrgName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumState">State/Province *</label>
+                            <select id="fortiumState" required>
+                                <option value="">Select State/Province</option>
+                                <optgroup label="United States">
+                                    <option value="Alabama">Alabama</option>
+                                    <option value="Alaska">Alaska</option>
+                                    <option value="Arizona">Arizona</option>
+                                    <option value="Arkansas">Arkansas</option>
+                                    <option value="California">California</option>
+                                    <option value="Colorado">Colorado</option>
+                                    <option value="Connecticut">Connecticut</option>
+                                    <option value="Delaware">Delaware</option>
+                                    <option value="Florida">Florida</option>
+                                    <option value="Georgia">Georgia</option>
+                                    <option value="Hawaii">Hawaii</option>
+                                    <option value="Idaho">Idaho</option>
+                                    <option value="Illinois">Illinois</option>
+                                    <option value="Indiana">Indiana</option>
+                                    <option value="Iowa">Iowa</option>
+                                    <option value="Kansas">Kansas</option>
+                                    <option value="Kentucky">Kentucky</option>
+                                    <option value="Louisiana">Louisiana</option>
+                                    <option value="Maine">Maine</option>
+                                    <option value="Maryland">Maryland</option>
+                                    <option value="Massachusetts">Massachusetts</option>
+                                    <option value="Michigan">Michigan</option>
+                                    <option value="Minnesota">Minnesota</option>
+                                    <option value="Mississippi">Mississippi</option>
+                                    <option value="Missouri">Missouri</option>
+                                    <option value="Montana">Montana</option>
+                                    <option value="Nebraska">Nebraska</option>
+                                    <option value="Nevada">Nevada</option>
+                                    <option value="New Hampshire">New Hampshire</option>
+                                    <option value="New Jersey">New Jersey</option>
+                                    <option value="New Mexico">New Mexico</option>
+                                    <option value="New York">New York</option>
+                                    <option value="North Carolina">North Carolina</option>
+                                    <option value="North Dakota">North Dakota</option>
+                                    <option value="Ohio">Ohio</option>
+                                    <option value="Oklahoma">Oklahoma</option>
+                                    <option value="Oregon">Oregon</option>
+                                    <option value="Pennsylvania">Pennsylvania</option>
+                                    <option value="Rhode Island">Rhode Island</option>
+                                    <option value="South Carolina">South Carolina</option>
+                                    <option value="South Dakota">South Dakota</option>
+                                    <option value="Tennessee">Tennessee</option>
+                                    <option value="Texas">Texas</option>
+                                    <option value="Utah">Utah</option>
+                                    <option value="Vermont">Vermont</option>
+                                    <option value="Virginia">Virginia</option>
+                                    <option value="Washington">Washington</option>
+                                    <option value="West Virginia">West Virginia</option>
+                                    <option value="Wisconsin">Wisconsin</option>
+                                    <option value="Wyoming">Wyoming</option>
+                                </optgroup>
+                                <optgroup label="Canada">
+                                    <option value="Alberta">Alberta</option>
+                                    <option value="British Columbia">British Columbia</option>
+                                    <option value="Manitoba">Manitoba</option>
+                                    <option value="New Brunswick">New Brunswick</option>
+                                    <option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
+                                    <option value="Nova Scotia">Nova Scotia</option>
+                                    <option value="Ontario">Ontario</option>
+                                    <option value="Prince Edward Island">Prince Edward Island</option>
+                                    <option value="Quebec">Quebec</option>
+                                    <option value="Saskatchewan">Saskatchewan</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fortiumPersona">Which role best describes you? *</label>
+                        <select id="fortiumPersona" required>
+                            <option value="">Select Role</option>
+                            <option value="Board of Directors">Board of Directors</option>
+                            <option value="CEO">CEO</option>
+                            <option value="CFO">CFO</option>
+                            <option value="CHRO">CHRO</option>
+                            <option value="CIO">CIO</option>
+                            <option value="CMO">CMO</option>
+                            <option value="COO">COO</option>
+                            <option value="CTO">CTO</option>
+                            <option value="PE Managing Partner">PE Managing Partner</option>
+                            <option value="PE Operating Partner">PE Operating Partner</option>
+                            <option value="PE Technology Operating Partner">PE Technology Operating Partner</option>
+                            <option value="President">President</option>
+                            <option value="SVP">SVP</option>
+                            <option value="Vice President">Vice President</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Section 2: Company Information</h2>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumRevenue">Annual Revenue Range *</label>
+                            <select id="fortiumRevenue" required>
+                                <option value="">Select Revenue Range</option>
+                                <option value="15">&lt;$25M</option>
+                                <option value="37.5">$25-50M</option>
+                                <option value="75">$50-100M</option>
+                                <option value="175">$100-250M</option>
+                                <option value="350">$250M+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumEmployees">Number of Employees *</label>
+                            <input type="number" id="fortiumEmployees" placeholder="e.g., 250" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumOwnership">Ownership Structure *</label>
+                            <select id="fortiumOwnership" required>
+                                <option value="">Select Ownership Type</option>
+                                <option value="Founder-led">Founder-led</option>
+                                <option value="PE-backed">PE-backed</option>
+                                <option value="Family-owned">Family-owned</option>
+                                <option value="Public">Public</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumIndustry">Industry *</label>
+                            <select id="fortiumIndustry" required>
+                                <option value="">Select Industry</option>
+                                <option value="Financial Services">Financial Services</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Technology/SaaS">Technology/SaaS</option>
+                                <option value="Professional Services">Professional Services</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Media/Telecom">Media/Telecom</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tech-spend-section">
+                        <div class="tech-spend-title">Annual Technology/IT Budget (Optional)</div>
+                        <p style="margin-bottom: 20px; color: #666666;">Enter your IT budget in whichever format is easiest:</p>
+                        
+                        <div class="radio-option">
+                            <label>
+                                <input type="radio" name="fortiumTechMethod" value="dollar" id="fortiumMethodDollar">
+                                <strong>Enter as dollar amount</strong>
+                            </label>
+                            <div class="input-field">
+                                <input type="number" id="fortiumDollarInput" placeholder="e.g., 4500000" disabled>
+                                <div class="feedback-box" id="fortiumDollarFeedback"></div>
+                            </div>
+                        </div>
+
+                        <div class="radio-option">
+                            <label>
+                                <input type="radio" name="fortiumTechMethod" value="percent" id="fortiumMethodPercent">
+                                <strong>Enter as percentage of revenue</strong>
+                            </label>
+                            <div class="input-field">
+                                <input type="number" id="fortiumPercentInput" placeholder="e.g., 6.0" step="0.1" disabled>
+                                <span style="margin-left: 10px; color: #666666;">% of revenue</span>
+                                <div class="feedback-box" id="fortiumPercentFeedback"></div>
+                            </div>
+                        </div>
+
+                        <div class="radio-option">
+                            <label>
+                                <input type="radio" name="fortiumTechMethod" value="default" checked id="fortiumMethodDefault">
+                                <strong>Use industry estimate (default)</strong>
+                            </label>
+                        </div>
+
+                        <div class="info-tooltip">
+                            <strong>What to Include in Technology/IT Budget:</strong>
+                            <ul>
+                                <li>IT personnel (salaries, contractors, consultants)</li>
+                                <li>Hardware & infrastructure (servers, devices, network)</li>
+                                <li>Software (licenses, SaaS subscriptions, maintenance)</li>
+                                <li>Cloud services (AWS, Azure, Google Cloud, etc.)</li>
+                                <li>Managed services & IT vendors</li>
+                                <li>Telecommunications & connectivity</li>
+                                <li>Cybersecurity tools & services</li>
+                            </ul>
+                            <strong style="margin-top: 15px;">Industry Benchmarks (% of Revenue):</strong>
+                            Financial Services: 6-8% • Technology/SaaS: 5-7% • Healthcare: 3-5% • Manufacturing: 2-4% • Professional Services: 4-6% • Retail: 2.5-4.5%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Section 3: Business Impact Assessment</h2>
+                    
+                    <h3 class="subsection-title">Revenue & Growth Impact</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumDigitalDep">% of revenue dependent on digital systems *</label>
+                            <input type="number" id="fortiumDigitalDep" placeholder="e.g., 65" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumGrowthGap">Revenue growth gap % (planned vs actual) *</label>
+                            <input type="number" id="fortiumGrowthGap" placeholder="e.g., 15" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">Operational Efficiency</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumSystemIssues">Monthly system issues/outages *</label>
+                            <input type="number" id="fortiumSystemIssues" placeholder="e.g., 3" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumExecTime">% of executive time on tech escalations *</label>
+                            <input type="number" id="fortiumExecTime" placeholder="e.g., 20" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">Talent & Organizational Impact</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fortiumTurnoverRate">Annual employee turnover % *</label>
+                            <input type="number" id="fortiumTurnoverRate" placeholder="e.g., 16" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fortiumOpenRoles">Critical tech roles currently open *</label>
+                            <input type="number" id="fortiumOpenRoles" placeholder="e.g., 2" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fortiumFailedProjects">Failed/stalled tech initiatives (last 24 months) *</label>
+                        <input type="number" id="fortiumFailedProjects" placeholder="e.g., 2" min="0" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate-btn">Calculate Cost of Inaction</button>
+            </form>
+
+            <div id="fortiumHubspotModal" class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="fortiumCloseModal()">&times;</button>
+                    <div class="modal-header">
+                        <h2>Get Your Personalized Results</h2>
+                        <p>Confirm your information to receive your detailed cost of inaction analysis.</p>
+                    </div>
+                    <div id="fortiumHubspotFormContainer"></div>
+                </div>
+            </div>
+
+            <div id="fortiumResults" class="results">
+                <button onclick="window.print()" class="pdf-download-btn">📄 Download PDF Report (Print to PDF)</button>
+
+                <div id="fortiumResultsContent">
+                    <div class="results-header">
+                        <h2>Your Cost of Inaction Analysis</h2>
+                        <p id="fortiumPersonaSubtitle" style="font-size: 1.1em; margin-top: 10px;"></p>
+                        <div class="cost-display" id="fortiumCostRange"></div>
+                        <div class="expected-cost" id="fortiumExpectedCost"></div>
+                        <p id="fortiumContextInsight" style="margin-top: 15px; font-size: 1.05em;"></p>
+                    </div>
+
+                    <div class="budget-analysis">
+                        <h3>Technology Budget Analysis</h3>
+                        <p id="fortiumBudgetMessage"></p>
+                        <span id="fortiumComparisonBadge"></span>
+                    </div>
+
+                    <div class="breakdown">
+                        <h3>Impact Breakdown</h3>
+                        <div id="fortiumBreakdownItems"></div>
+                        <div class="breakdown-total">
+                            <span>TOTAL ANNUAL IMPACT</span>
+                            <span id="fortiumTotalImpact"></span>
+                        </div>
+                    </div>
+
+                    <div class="key-message">
+                        "This is not the cost of hiring a CIO. This is the cost of not having one."
+                    </div>
+
+                    <div class="results-disclaimer">
+                        <strong>Disclaimer:</strong> The figures presented are model-based estimates derived from industry benchmarks and the information you provided. They are intended for illustrative and educational purposes only and do not constitute a guarantee, promise, or prediction of specific financial outcomes. Actual results will vary based on your unique business circumstances. Consult with qualified professionals before making business decisions.
+                    </div>
+
+                    <div class="fortium-solution">
+                        <h3>The Fortium Solution</h3>
+                        <p class="pricing">Typical Fortium Fractional CIO Engagement: $180K-$300K annually</p>
+                        <p style="font-size: 1.1em; margin-bottom: 20px;">That's a fraction of the value currently being lost.</p>
+                        <ul>
+                            <li>Immediate deployment (weeks, not quarters)</li>
+                            <li>Former CIOs with 15-30+ years of real operating experience</li>
+                            <li>Industry-aligned leaders from Fortune 500 backgrounds</li>
+                            <li>No long-term employment risk or search delays</li>
+                            <li>PE-tested leadership models for value creation</li>
+                        </ul>
+
+                        <div class="roi-display">
+                            <h4 style="color: #2046b5; font-size: 1.3em; margin-bottom: 15px;">Your Potential Return on Investment</h4>
+                            <div class="roi-grid">
+                                <div class="roi-item">
+                                    <div class="roi-label">Cost of Inaction vs. Fortium</div>
+                                    <div class="roi-value" id="fortiumRoiRange"></div>
+                                </div>
+                                <div class="roi-item">
+                                    <div class="roi-label">Fortium as % of IT Budget</div>
+                                    <div class="roi-value" id="fortiumFortiumPercent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-section">
+                        <h3>Next Steps</h3>
+                        <p id="fortiumCtaMessage"></p>
+                        <a href="https://www.fortiumpartners.com/contact" class="cta-button" target="_blank">
+                            Schedule a Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fortium-footer">
+                © 2026 Fortium Partners |<a href="https://www.fortiumpartners.com" target="_blank">fortiumpartners.com</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // Scoped JavaScript for Fortium CIO Calculator
+    const FORTIUM_INDUSTRY_DATA = {
+        "Financial Services": {digital: 1.25, transform: 1.15, talent: 1.30, itBudget: 0.070},
+        "Healthcare": {digital: 1.10, transform: 1.20, talent: 1.10, itBudget: 0.040},
+        "Manufacturing": {digital: 0.95, transform: 1.10, talent: 0.95, itBudget: 0.030},
+        "Technology/SaaS": {digital: 1.35, transform: 1.05, talent: 1.40, itBudget: 0.060},
+        "Professional Services": {digital: 1.05, transform: 1.00, talent: 1.15, itBudget: 0.050},
+        "Retail": {digital: 1.20, transform: 1.15, talent: 1.05, itBudget: 0.035},
+        "Media/Telecom": {digital: 1.15, transform: 1.10, talent: 1.20, itBudget: 0.043},
+        "Other": {digital: 1.00, transform: 1.00, talent: 1.00, itBudget: 0.050}
+    };
+
+    const FORTIUM_OWNERSHIP_DATA = {
+        "Founder-led": {urgency: 1.15, resource: 1.20, exit: 0.90},
+        "PE-backed": {urgency: 1.25, resource: 0.95, exit: 1.35},
+        "Family-owned": {urgency: 0.95, resource: 1.10, exit: 0.85},
+        "Public": {urgency: 1.10, resource: 0.90, exit: 1.15}
+    };
+
+    // Updated Territory-based managing partner routing
+    const TERRITORY_PARTNERS = {
+        // Pacific Northwest / Mountain West Region
+        'Washington': 'helmut.oehring@fortiumpartners.com',
+        'Oregon': 'helmut.oehring@fortiumpartners.com',
+        'Idaho': 'helmut.oehring@fortiumpartners.com',
+        'Montana': 'helmut.oehring@fortiumpartners.com',
+        'Wyoming': 'helmut.oehring@fortiumpartners.com',
+        'Utah': 'helmut.oehring@fortiumpartners.com',
+        'Colorado': 'helmut.oehring@fortiumpartners.com',
+        
+        // West Region
+        'California': 'brad.wheeler@fortiumpartners.com',
+        'Nevada': 'brad.wheeler@fortiumpartners.com',
+        'Arizona': 'brad.wheeler@fortiumpartners.com',
+        'Alaska': 'brad.wheeler@fortiumpartners.com',
+        'Hawaii': 'brad.wheeler@fortiumpartners.com',
+        'New Mexico': 'brad.wheeler@fortiumpartners.com',
+        
+        // Midwest Region
+        'North Dakota': 'stephen.lavin@fortiumpartners.com',
+        'South Dakota': 'stephen.lavin@fortiumpartners.com',
+        'Nebraska': 'stephen.lavin@fortiumpartners.com',
+        'Minnesota': 'stephen.lavin@fortiumpartners.com',
+        'Iowa': 'stephen.lavin@fortiumpartners.com',
+        'Missouri': 'stephen.lavin@fortiumpartners.com',
+        'Wisconsin': 'stephen.lavin@fortiumpartners.com',
+        'Illinois': 'stephen.lavin@fortiumpartners.com',
+        'Michigan': 'stephen.lavin@fortiumpartners.com',
+        'Indiana': 'stephen.lavin@fortiumpartners.com',
+        'Ohio': 'stephen.lavin@fortiumpartners.com',
+        
+        // South Central Region
+        'Texas': 'greg.pascuzzi@fortiumpartners.com',
+        'Oklahoma': 'greg.pascuzzi@fortiumpartners.com',
+        'Arkansas': 'greg.pascuzzi@fortiumpartners.com',
+        'Louisiana': 'greg.pascuzzi@fortiumpartners.com',
+        'Kansas': 'greg.pascuzzi@fortiumpartners.com',
+        
+        // East/Southeast Region
+        'Maine': 'richard.harris@fortiumpartners.com',
+        'New Hampshire': 'richard.harris@fortiumpartners.com',
+        'Vermont': 'richard.harris@fortiumpartners.com',
+        'Massachusetts': 'richard.harris@fortiumpartners.com',
+        'Rhode Island': 'richard.harris@fortiumpartners.com',
+        'Connecticut': 'richard.harris@fortiumpartners.com',
+        'New York': 'richard.harris@fortiumpartners.com',
+        'New Jersey': 'richard.harris@fortiumpartners.com',
+        'Pennsylvania': 'richard.harris@fortiumpartners.com',
+        'Delaware': 'richard.harris@fortiumpartners.com',
+        'Maryland': 'richard.harris@fortiumpartners.com',
+        'Virginia': 'richard.harris@fortiumpartners.com',
+        'West Virginia': 'richard.harris@fortiumpartners.com',
+        'North Carolina': 'richard.harris@fortiumpartners.com',
+        'South Carolina': 'richard.harris@fortiumpartners.com',
+        'Georgia': 'richard.harris@fortiumpartners.com',
+        'Florida': 'richard.harris@fortiumpartners.com',
+        'Tennessee': 'richard.harris@fortiumpartners.com',
+        'Kentucky': 'richard.harris@fortiumpartners.com',
+        'Alabama': 'richard.harris@fortiumpartners.com',
+        'Mississippi': 'richard.harris@fortiumpartners.com',
+        
+        // Canada provinces - DEFAULT to marketing team
+        'Alberta': 'marketing@fortiumpartners.com',
+        'British Columbia': 'marketing@fortiumpartners.com',
+        'Manitoba': 'marketing@fortiumpartners.com',
+        'New Brunswick': 'marketing@fortiumpartners.com',
+        'Newfoundland and Labrador': 'marketing@fortiumpartners.com',
+        'Nova Scotia': 'marketing@fortiumpartners.com',
+        'Ontario': 'marketing@fortiumpartners.com',
+        'Prince Edward Island': 'marketing@fortiumpartners.com',
+        'Quebec': 'marketing@fortiumpartners.com',
+        'Saskatchewan': 'marketing@fortiumpartners.com',
+        
+        'DEFAULT': 'marketing@fortiumpartners.com'
+    };
+
+    let fortiumCalculationData = null;
+    let fortiumUserData = {};
+    let fortiumFormFieldsChanged = {};
+
+    // Auto-save notification recipients (for HubSpot workflow)
+    const NOTIFICATION_RECIPIENTS = [
+        'lauren.hall@fortiumpartners.com',
+        'ed.valdez@fortiumpartners.com'
+    ];
+
+    // Track form field changes automatically
+    function fortiumTrackFieldChange(fieldName, fieldValue) {
+        fortiumFormFieldsChanged[fieldName] = fieldValue;
+        fortiumFormFieldsChanged['timestamp'] = new Date().toISOString();
+        
+        // Auto-send notification when contact fields are completed
+        const contactFields = ['fortiumFirstName', 'fortiumLastName', 'fortiumEmail', 'fortiumOrgName', 'fortiumState'];
+        const allContactFilled = contactFields.every(field => fortiumFormFieldsChanged[field]);
+        
+        if (allContactFilled && !fortiumFormFieldsChanged['contactNotificationSent']) {
+            fortiumSendProgressNotification();
+            fortiumFormFieldsChanged['contactNotificationSent'] = true;
+        }
+    }
+
+    // Send notification when form fields are filled (before calculation)
+    function fortiumSendProgressNotification() {
+        const userData = {
+            firstname: fortiumFormFieldsChanged['fortiumFirstName'] || '',
+            lastname: fortiumFormFieldsChanged['fortiumLastName'] || '',
+            email: fortiumFormFieldsChanged['fortiumEmail'] || '',
+            company: fortiumFormFieldsChanged['fortiumOrgName'] || '',
+            state: fortiumFormFieldsChanged['fortiumState'] || '',
+            jobtitle: fortiumFormFieldsChanged['fortiumPersona'] || '',
+            // Custom properties for HubSpot
+            cio_calc_status: 'form_filled',
+            cio_calc_form_filled_date: new Date().toISOString(),
+            cio_calc_revenue_range: fortiumFormFieldsChanged['fortiumRevenue'] || '',
+            cio_calc_employee_count: fortiumFormFieldsChanged['fortiumEmployees'] || '',
+            cio_calc_industry: fortiumFormFieldsChanged['fortiumIndustry'] || '',
+            cio_calc_ownership: fortiumFormFieldsChanged['fortiumOwnership'] || ''
+        };
+        
+        console.log('📧 FORM PROGRESS - Ready for HubSpot Workflow:', userData);
+        console.log('📋 HubSpot Workflow Setup Instructions:');
+        console.log('   1. Create workflow: "CIO Calculator - Form Filled"');
+        console.log('   2. Trigger: Contact property "cio_calc_status" is "form_filled"');
+        console.log('   3. Action: Send email to lauren.hall@ and ed.valdez@');
+        console.log('   4. Email content: Use contact property tokens for all fields');
+        
+        // Send to HubSpot via embedded form or API
+        fortiumUpdateHubSpotContact(userData);
+    }
+
+    // Send notification when calculation is completed
+    function fortiumSendCompletionNotification() {
+        const userData = {
+            firstname: fortiumUserData.firstName,
+            lastname: fortiumUserData.lastName,
+            email: fortiumUserData.email,
+            company: fortiumUserData.orgName,
+            state: fortiumUserData.state,
+            jobtitle: fortiumUserData.persona,
+            // Custom properties for calculation results
+            cio_calc_status: 'completed',
+            cio_calc_completed_date: new Date().toISOString(),
+            cio_calc_total_cost: Math.round(fortiumCalculationData.totalCost),
+            cio_calc_low_estimate: Math.round(fortiumCalculationData.lowEstimate),
+            cio_calc_high_estimate: Math.round(fortiumCalculationData.highEstimate),
+            cio_calc_revenue_range: fortiumCalculationData.revenue,
+            cio_calc_industry: fortiumCalculationData.industry,
+            cio_calc_persona: fortiumCalculationData.persona,
+            cio_calc_revenue_drag: Math.round(fortiumCalculationData.breakdown.revenueGrowthDrag),
+            cio_calc_operational_cost: Math.round(fortiumCalculationData.breakdown.operationalInefficiency),
+            cio_calc_exec_distraction: Math.round(fortiumCalculationData.breakdown.executiveDistraction),
+            cio_calc_talent_churn: Math.round(fortiumCalculationData.breakdown.talentChurn),
+            cio_calc_unfilled_roles: Math.round(fortiumCalculationData.breakdown.unfilledRoles),
+            cio_calc_failed_projects: Math.round(fortiumCalculationData.breakdown.failedInitiatives),
+            cio_calc_strategic_risk: Math.round(fortiumCalculationData.breakdown.strategicRisk),
+            cio_calc_managing_partner: TERRITORY_PARTNERS[fortiumUserData.state] || TERRITORY_PARTNERS['DEFAULT']
+        };
+        
+        console.log('📧 CALCULATION COMPLETE - Ready for HubSpot Workflow:', userData);
+        console.log('📋 HubSpot Workflow Setup Instructions:');
+        console.log('   1. Create workflow: "CIO Calculator - Calculation Completed"');
+        console.log('   2. Trigger: Contact property "cio_calc_status" is "completed"');
+        console.log('   3. Action: Send email to lauren.hall@ and ed.valdez@');
+        console.log('   4. Email content: Use calculation result tokens');
+        console.log('   5. Also notify managing partner: {{contact.cio_calc_managing_partner}}');
+        
+        // Send to HubSpot
+        fortiumUpdateHubSpotContact(userData);
+    }
+
+    // Update HubSpot contact with form/calculation data via Forms Submission API
+    function fortiumUpdateHubSpotContact(contactData) {
+        const PORTAL_ID = '500554';
+        const FORM_GUID = '583d4e0d-0965-44ca-862d-cd5e973fc87b';
+
+        // Build HubSpot fields array, converting ISO date strings to Unix ms timestamps
+        const fields = Object.entries(contactData)
+            .filter(([, value]) => value !== null && value !== undefined && value !== '')
+            .map(([name, value]) => {
+                // HubSpot date picker fields require Unix timestamp in milliseconds
+                if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+                    value = new Date(value).setHours(0, 0, 0, 0);
+                }
+                return { name, value: String(value) };
+            });
+
+        fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_GUID}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                fields,
+                context: { pageUri: window.location.href, pageName: document.title }
+            })
+        })
+        .then(res => {
+            if (res.ok) {
+                console.log('✅ Contact created/updated in HubSpot:', contactData.cio_calc_status);
+            } else {
+                res.json().then(err => console.error('❌ HubSpot submission error:', err));
+            }
+        })
+        .catch(err => console.error('❌ HubSpot API error:', err));
+    }
+
+    // Radio button controls
+    document.querySelectorAll('[name="fortiumTechMethod"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const dollarInput = document.getElementById('fortiumDollarInput');
+            const percentInput = document.getElementById('fortiumPercentInput');
+            
+            dollarInput.disabled = this.value !== 'dollar';
+            percentInput.disabled = this.value !== 'percent';
+            
+            if (this.value === 'default') {
+                dollarInput.value = '';
+                percentInput.value = '';
+                document.getElementById('fortiumDollarFeedback').style.display = 'none';
+                document.getElementById('fortiumPercentFeedback').style.display = 'none';
+            }
+            
+            fortiumTrackFieldChange('techMethod', this.value);
+        });
+    });
+
+    // Track all form field changes for auto-notifications
+    const trackedFields = [
+        'fortiumFirstName', 'fortiumLastName', 'fortiumEmail', 'fortiumOrgName', 
+        'fortiumState', 'fortiumPersona', 'fortiumRevenue', 'fortiumEmployees',
+        'fortiumOwnership', 'fortiumIndustry', 'fortiumDigitalDep', 'fortiumGrowthGap',
+        'fortiumSystemIssues', 'fortiumExecTime', 'fortiumTurnoverRate', 
+        'fortiumOpenRoles', 'fortiumFailedProjects'
+    ];
+
+    trackedFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+            field.addEventListener('change', function() {
+                fortiumTrackFieldChange(fieldId, this.value);
+            });
+            field.addEventListener('blur', function() {
+                if (this.value) {
+                    fortiumTrackFieldChange(fieldId, this.value);
+                }
+            });
+        }
+    });
+
+    // Real-time feedback for dollar input
+    document.getElementById('fortiumDollarInput').addEventListener('input', function() {
+        const revenueSelect = document.getElementById('fortiumRevenue');
+        if (!revenueSelect.value) return;
+        
+        const revenue = parseFloat(revenueSelect.value) * 1000000;
+        const dollarValue = parseFloat(this.value);
+        const industry = document.getElementById('fortiumIndustry').value || 'Technology/SaaS';
+        const benchmark = FORTIUM_INDUSTRY_DATA[industry].itBudget * 100;
+        
+        if (dollarValue && revenue) {
+            const percent = (dollarValue / revenue) * 100;
+            document.getElementById('fortiumDollarFeedback').style.display = 'block';
+            document.getElementById('fortiumDollarFeedback').innerHTML = 
+                `ℹ️ This represents <strong>${percent.toFixed(1)}%</strong> of your revenue<br>` +
+                `Industry benchmark: <strong>${benchmark.toFixed(1)}%</strong> for ${industry}`;
+        } else {
+            document.getElementById('fortiumDollarFeedback').style.display = 'none';
+        }
+    });
+
+    // Real-time feedback for percent input
+    document.getElementById('fortiumPercentInput').addEventListener('input', function() {
+        const revenueSelect = document.getElementById('fortiumRevenue');
+        if (!revenueSelect.value) return;
+        
+        const revenue = parseFloat(revenueSelect.value) * 1000000;
+        const percentValue = parseFloat(this.value) / 100;
+        const industry = document.getElementById('fortiumIndustry').value || 'Technology/SaaS';
+        const benchmark = FORTIUM_INDUSTRY_DATA[industry].itBudget * 100;
+        
+        if (percentValue && revenue) {
+            const dollars = revenue * percentValue;
+            document.getElementById('fortiumPercentFeedback').style.display = 'block';
+            document.getElementById('fortiumPercentFeedback').innerHTML = 
+                `ℹ️ This equals <strong>$${dollars.toLocaleString()}</strong> annually<br>` +
+                `Industry benchmark: <strong>${benchmark.toFixed(1)}%</strong> for ${industry}`;
+        } else {
+            document.getElementById('fortiumPercentFeedback').style.display = 'none';
+        }
+    });
+
+    // Form submission
+    document.getElementById('fortiumCalculatorForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Capture user data
+        fortiumUserData = {
+            firstName: document.getElementById('fortiumFirstName').value,
+            lastName: document.getElementById('fortiumLastName').value,
+            email: document.getElementById('fortiumEmail').value,
+            orgName: document.getElementById('fortiumOrgName').value,
+            state: document.getElementById('fortiumState').value,
+            persona: document.getElementById('fortiumPersona').value
+        };
+        
+        fortiumCalculationData = fortiumPerformCalculations();
+        
+        // Send completion notification
+        fortiumSendCompletionNotification();
+        
+        // Show results
+        fortiumDisplayResults(fortiumCalculationData);
+        document.getElementById('fortiumResults').scrollIntoView({ behavior: 'smooth' });
+        
+        // Send managing partner notifications
+        fortiumSendNotifications();
+    });
+
+    function fortiumPerformCalculations() {
+        const persona = document.getElementById('fortiumPersona').value;
+        const revenue = parseFloat(document.getElementById('fortiumRevenue').value);
+        const employees = parseFloat(document.getElementById('fortiumEmployees').value);
+        const ownership = document.getElementById('fortiumOwnership').value;
+        const industry = document.getElementById('fortiumIndustry').value;
+        
+        const digitalDep = parseFloat(document.getElementById('fortiumDigitalDep').value) / 100;
+        const growthGap = parseFloat(document.getElementById('fortiumGrowthGap').value) / 100;
+        const systemIssues = parseFloat(document.getElementById('fortiumSystemIssues').value);
+        const execTime = parseFloat(document.getElementById('fortiumExecTime').value) / 100;
+        const turnoverRate = parseFloat(document.getElementById('fortiumTurnoverRate').value) / 100;
+        const openRoles = parseFloat(document.getElementById('fortiumOpenRoles').value);
+        const failedProjects = parseFloat(document.getElementById('fortiumFailedProjects').value);
+
+        const industryMult = FORTIUM_INDUSTRY_DATA[industry];
+        const ownershipMult = FORTIUM_OWNERSHIP_DATA[ownership];
+
+        const techMethod = document.querySelector('[name="fortiumTechMethod"]:checked').value;
+        let itBudget, inputMethod;
+        
+        if (techMethod === 'dollar') {
+            itBudget = parseFloat(document.getElementById('fortiumDollarInput').value);
+            inputMethod = 'dollar';
+        } else if (techMethod === 'percent') {
+            const percent = parseFloat(document.getElementById('fortiumPercentInput').value) / 100;
+            itBudget = revenue * 1000000 * percent;
+            inputMethod = 'percent';
+        } else {
+            itBudget = revenue * 1000000 * industryMult.itBudget;
+            inputMethod = 'default';
+        }
+
+        const itBudgetPercent = itBudget / (revenue * 1000000);
+        const benchmarkPercent = industryMult.itBudget;
+
+        let comparison;
+        if (inputMethod === 'default') {
+            comparison = 'using_default';
+        } else if (itBudgetPercent > benchmarkPercent * 1.15) {
+            comparison = 'above';
+        } else if (itBudgetPercent < benchmarkPercent * 0.85) {
+            comparison = 'below';
+        } else {
+            comparison = 'inline';
+        }
+
+        const revenueGrowthDrag = revenue * 1000000 * digitalDep * growthGap * 0.40 * 
+                                  industryMult.digital * ownershipMult.urgency;
+        const operationalInefficiency = (itBudget * 0.15 * industryMult.digital) + 
+                                       (systemIssues * 25000 * 12 * ownershipMult.resource);
+        const executiveDistraction = 5 * 250000 * execTime * ownershipMult.urgency;
+        const talentChurn = (employees * 0.30) * turnoverRate * 1.5 * 95000 * 
+                           industryMult.talent * 0.40;
+        const unfilledRoles = openRoles * 150000 * industryMult.talent;
+        const failedInitiatives = failedProjects * 300000 * industryMult.transform;
+        const strategicRisk = revenue * 1000000 * 0.02 * industryMult.digital * ownershipMult.exit;
+
+        const totalCost = revenueGrowthDrag + operationalInefficiency + executiveDistraction + 
+                         talentChurn + unfilledRoles + failedInitiatives + strategicRisk;
+        const lowEstimate = totalCost * 0.70;
+        const highEstimate = totalCost * 1.30;
+
+        const fortiumLow = 180000;
+        const fortiumHigh = 300000;
+        const roiLow = totalCost / fortiumHigh;
+        const roiHigh = totalCost / fortiumLow;
+        const fortiumPercent = ((fortiumLow + fortiumHigh) / 2) / itBudget;
+
+        return {
+            persona, industry, revenue, totalCost, lowEstimate, highEstimate,
+            breakdown: {
+                revenueGrowthDrag, operationalInefficiency, executiveDistraction,
+                talentChurn, unfilledRoles, failedInitiatives, strategicRisk
+            },
+            itBudget, itBudgetPercent, benchmarkPercent, inputMethod, comparison,
+            roiLow, roiHigh, fortiumPercent
+        };
+    }
+
+    window.fortiumCloseModal = function() {
+        document.getElementById('fortiumHubspotModal').style.display = 'none';
+    }
+
+    function fortiumSendNotifications() {
+        const managingPartner = TERRITORY_PARTNERS[fortiumUserData.state] || TERRITORY_PARTNERS['DEFAULT'];
+        
+        const notificationData = {
+            prospectEmail: fortiumUserData.email,
+            prospectName: `${fortiumUserData.firstName} ${fortiumUserData.lastName}`,
+            orgName: fortiumUserData.orgName,
+            state: fortiumUserData.state,
+            managingPartner: managingPartner,
+            marketingTeam: 'marketing@fortiumpartners.com',
+            calculationData: fortiumCalculationData,
+            workflowId: 'YOUR_WORKFLOW_ID' // ← REPLACE WITH YOUR HUBSPOT WORKFLOW ID
+        };
+        
+        console.log('Notification data ready:', notificationData);
+        // TODO: Implement HubSpot API call or webhook here
+        // This would typically be done via HubSpot workflow triggered by form submission
+    }
+
+    function fortiumDisplayResults(data) {
+        document.getElementById('fortiumResults').style.display = 'block';
+
+        const subtitles = {
+            "CEO": "Revenue at Risk | Execution Speed | AI Readiness",
+            "CHRO": "Leadership Gaps | Talent Attrition | Hiring Costs",
+            "PE Operating Partner": "EBITDA Protection | Value Creation | Exit Multiple",
+            "PE Managing Partner": "EBITDA Protection | Value Creation | Exit Multiple",
+            "PE Technology Operating Partner": "Technology Risk | Portfolio Value | Exit Readiness",
+            "CFO": "Financial Risk | Operational Costs | Budget Efficiency",
+            "COO": "Operational Excellence | Process Efficiency | Execution Risk",
+            "CIO": "Technology Strategy | System Performance | Innovation Velocity",
+            "CTO": "Technology Innovation | Product Development | Technical Debt",
+            "CMO": "Digital Marketing | Customer Experience | Growth Enablement",
+            "Board of Directors": "Governance | Enterprise Risk | Stakeholder Value",
+            "President": "Strategic Execution | Organizational Performance | Competitive Position",
+            "SVP": "Strategic Initiatives | Operational Excellence | Leadership Effectiveness",
+            "Vice President": "Department Performance | Strategic Alignment | Resource Optimization"
+        };
+        document.getElementById('fortiumPersonaSubtitle').textContent = subtitles[data.persona] || "Business Impact | Technology Risk | Strategic Value";
+
+        document.getElementById('fortiumCostRange').textContent = 
+            `$${fortiumFormatNumber(data.lowEstimate)} - $${fortiumFormatNumber(data.highEstimate)}`;
+        document.getElementById('fortiumExpectedCost').textContent = 
+            `Expected: $${fortiumFormatNumber(data.totalCost)} (${(data.totalCost / (data.revenue * 1000000) * 100).toFixed(1)}% of revenue)`;
+        document.getElementById('fortiumContextInsight').textContent = 
+            `For ${data.industry} companies in your revenue range`;
+
+        const budgetMessages = {
+            'dollar': `Your IT budget of $${fortiumFormatNumber(data.itBudget)} represents ${(data.itBudgetPercent * 100).toFixed(1)}% of revenue, which is ${data.comparison.replace('_', ' ')} the ${(data.benchmarkPercent * 100).toFixed(1)}% industry benchmark for ${data.industry} companies.`,
+            'percent': `Based on your ${(data.itBudgetPercent * 100).toFixed(1)}% of revenue, your IT budget is $${fortiumFormatNumber(data.itBudget)}, which is ${data.comparison.replace('_', ' ')} the ${(data.benchmarkPercent * 100).toFixed(1)}% industry benchmark for ${data.industry} companies.`,
+            'default': `Using industry estimate of $${fortiumFormatNumber(data.itBudget)} (${(data.itBudgetPercent * 100).toFixed(1)}% of revenue) based on typical ${data.industry} company benchmarks.`
+        };
+        document.getElementById('fortiumBudgetMessage').textContent = budgetMessages[data.inputMethod];
+
+        const badges = {
+            'above': { text: '↑ Above Benchmark', class: 'comparison-above' },
+            'inline': { text: '✓ In Line With Benchmark', class: 'comparison-inline' },
+            'below': { text: '↓ Below Benchmark', class: 'comparison-below' },
+            'using_default': { text: '≈ Using Industry Estimate', class: 'comparison-default' }
+        };
+        const badge = badges[data.comparison];
+        document.getElementById('fortiumComparisonBadge').textContent = badge.text;
+        document.getElementById('fortiumComparisonBadge').className = `comparison-badge ${badge.class}`;
+
+        const breakdownHTML = `
+            <div class="breakdown-item">
+                <span class="breakdown-label">Revenue growth drag</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.revenueGrowthDrag)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Operational inefficiency</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.operationalInefficiency)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Executive distraction cost</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.executiveDistraction)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Talent & leadership churn</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.talentChurn)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Unfilled critical tech roles</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.unfilledRoles)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Failed initiatives & rework</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.failedInitiatives)}</span>
+            </div>
+            <div class="breakdown-item">
+                <span class="breakdown-label">Strategic risk exposure</span>
+                <span class="breakdown-value">$${fortiumFormatNumber(data.breakdown.strategicRisk)}</span>
+            </div>
+        `;
+        document.getElementById('fortiumBreakdownItems').innerHTML = breakdownHTML;
+        document.getElementById('fortiumTotalImpact').textContent = `$${fortiumFormatNumber(data.totalCost)}`;
+
+        document.getElementById('fortiumRoiRange').textContent = `${data.roiLow.toFixed(1)}x - ${data.roiHigh.toFixed(1)}x`;
+        document.getElementById('fortiumFortiumPercent').textContent = `${(data.fortiumPercent * 100).toFixed(1)}%`;
+
+        const ctaMessages = {
+            "CEO": "See how a Fortium CIO could recover this value in 90 days.",
+            "CHRO": "Understand whether this gap is hurting retention and leadership bandwidth.",
+            "PE Operating Partner": "Run a confidential value-creation assessment for your portfolio.",
+            "PE Managing Partner": "Run a confidential value-creation assessment for your portfolio.",
+            "PE Technology Operating Partner": "Assess technology risk across your portfolio companies.",
+            "CFO": "Understand the financial impact of technology leadership gaps on your budget.",
+            "COO": "See how technology leadership drives operational efficiency and execution.",
+            "CIO": "Benchmark your organization's technology leadership effectiveness.",
+            "CTO": "Evaluate how leadership structure impacts innovation and technical execution.",
+            "CMO": "Understand technology's role in enabling marketing and growth objectives.",
+            "Board of Directors": "Review governance-level technology risk and mitigation strategies.",
+            "President": "Assess technology leadership's impact on strategic execution.",
+            "SVP": "Understand technology leadership gaps within your functional area.",
+            "Vice President": "See how technology leadership affects your department's performance."
+        };
+        document.getElementById('fortiumCtaMessage').textContent = ctaMessages[data.persona] || "Discover how Fortium's fractional CIO model can address your technology leadership needs.";
+    }
+
+    function fortiumFormatNumber(num) {
+        return Math.round(num).toLocaleString();
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('fortiumHubspotModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            fortiumCloseModal();
+        }
+    });
+})();
+</script>
