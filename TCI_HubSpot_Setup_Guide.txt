@@ -1,0 +1,679 @@
+FORTIUM TECHNOLOGY CONFIDENCE INDEX (TCI) — HUBSPOT SETUP GUIDE
+================================================================
+
+This guide covers everything needed to connect the TCI webpage to HubSpot:
+  • Custom contact properties to store TCI assessment data
+  • HubSpot form to embed in the results modal
+  • Two automated workflows for internal notifications
+
+Notification recipients:
+  • lauren.hall@fortiumpartners.com
+  • ed.valdez@fortiumpartners.com
+
+These notifications fire automatically when:
+  1. A contact submits the TCI form (before viewing results)
+  2. A contact completes the full TCI assessment (results revealed)
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE CUSTOM CONTACT PROPERTIES IN HUBSPOT
+═══════════════════════════════════════════════════════════════════
+
+Go to: Settings → Properties → Contact Properties → Create Property
+
+Create all 22 properties below. Group them under a new group called
+"Technology Confidence Index (TCI)" for easy organization.
+
+┌─────────────────────────────────────────────────────────────────┐
+│ GROUP: TRACKING & STATUS                                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Property 1: TCI Status                                           │
+│ - Internal Name: tci_status                                      │
+│ - Label: TCI Status                                              │
+│ - Field Type: Single-line text                                   │
+│ - Values used: "form_filled" or "completed"                      │
+│                                                                   │
+│ Property 2: TCI Form Filled Date                                 │
+│ - Internal Name: tci_form_filled_date                            │
+│ - Label: TCI Form Filled Date                                    │
+│ - Field Type: Date picker                                        │
+│                                                                   │
+│ Property 3: TCI Completed Date                                   │
+│ - Internal Name: tci_completed_date                              │
+│ - Label: TCI Completed Date                                      │
+│ - Field Type: Date picker                                        │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ GROUP: RESPONDENT DEMOGRAPHICS                                    │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Property 4: TCI Role                                             │
+│ - Internal Name: tci_role                                        │
+│ - Label: TCI Role / Title                                        │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 5: TCI Industry                                         │
+│ - Internal Name: tci_industry                                    │
+│ - Label: TCI Industry                                            │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 6: TCI Revenue Range                                    │
+│ - Internal Name: tci_revenue_range                               │
+│ - Label: TCI Revenue Range                                       │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 7: TCI Employee Range                                   │
+│ - Internal Name: tci_employee_range                              │
+│ - Label: TCI Employee Range                                      │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 8: TCI Is SaaS Company                                  │
+│ - Internal Name: tci_is_saas                                     │
+│ - Label: TCI Is SaaS / Software Company                          │
+│ - Field Type: Single-line text                                   │
+│ - Values used: "Yes" or "No"                                     │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ GROUP: TCI SCORES (6 DIMENSIONS)                                 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Property 9: TCI Total Score                                      │
+│ - Internal Name: tci_total_score                                 │
+│ - Label: TCI Total Score                                         │
+│ - Field Type: Number                                             │
+│ - Range: 0–30                                                    │
+│                                                                   │
+│ Property 10: TCI Maturity Tier                                   │
+│ - Internal Name: tci_maturity_tier                               │
+│ - Label: TCI Maturity Tier                                       │
+│ - Field Type: Single-line text                                   │
+│ - Values used: "EMERGING", "SCALING", "LEADING", "TRANSFORMING"  │
+│                                                                   │
+│ Property 11: TCI Q1 – Reliability Score                          │
+│ - Internal Name: tci_q1_reliability                              │
+│ - Label: TCI Q1 Reliability Score                                │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+│ Property 12: TCI Q2 – Resilience Score                           │
+│ - Internal Name: tci_q2_resilience                               │
+│ - Label: TCI Q2 Resilience Score                                 │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+│ Property 13: TCI Q3 – Efficiency Score                           │
+│ - Internal Name: tci_q3_efficiency                               │
+│ - Label: TCI Q3 Efficiency / Effectiveness Score                 │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+│ Property 14: TCI Q4 – Technology Spend & ROI Score               │
+│ - Internal Name: tci_q4_spend_roi                                │
+│ - Label: TCI Q4 Spend & ROI Score                                │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+│ Property 15: TCI Q5 – Security Score                             │
+│ - Internal Name: tci_q5_security                                 │
+│ - Label: TCI Q5 Security / Compliance Score                      │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+│ Property 16: TCI Q6 – AI Strategy Score                          │
+│ - Internal Name: tci_q6_ai_strategy                              │
+│ - Label: TCI Q6 AI Strategy & Business Impact Score              │
+│ - Field Type: Number                                             │
+│ - Range: 0–5                                                     │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ GROUP: TCI CONFIDENCE LEVELS (6 DIMENSIONS)                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Property 17: TCI Q1 – Reliability Level                          │
+│ - Internal Name: tci_q1_reliability_level                        │
+│ - Label: TCI Q1 Reliability Confidence Level                     │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 18: TCI Q2 – Resilience Level                           │
+│ - Internal Name: tci_q2_resilience_level                         │
+│ - Label: TCI Q2 Resilience Confidence Level                      │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 19: TCI Q3 – Efficiency Level                           │
+│ - Internal Name: tci_q3_efficiency_level                         │
+│ - Label: TCI Q3 Efficiency Confidence Level                      │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 20: TCI Q4 – Spend & ROI Level                          │
+│ - Internal Name: tci_q4_spend_roi_level                          │
+│ - Label: TCI Q4 Spend & ROI Confidence Level                     │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 21: TCI Q5 – Security Level                             │
+│ - Internal Name: tci_q5_security_level                           │
+│ - Label: TCI Q5 Security Confidence Level                        │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ Property 22: TCI Q6 – AI Strategy Level                          │
+│ - Internal Name: tci_q6_ai_strategy_level                        │
+│ - Label: TCI Q6 AI Strategy Confidence Level                     │
+│ - Field Type: Single-line text                                   │
+│                                                                   │
+│ NOTE: Confidence level values used:                              │
+│   0 = "No Visibility"                                            │
+│   1 = "Least Confident"                                          │
+│   2 = "Low Confidence"                                           │
+│   3 = "Moderate Confidence"                                      │
+│   4 = "High Confidence"                                          │
+│   5 = "Most Confident"                                           │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 2: CREATE THE HUBSPOT FORM
+═══════════════════════════════════════════════════════════════════
+
+Go to: Marketing → Forms → Create Form → Embedded Form
+
+┌─────────────────────────────────────────────────────────────────┐
+│ FORM SETTINGS                                                    │
+├─────────────────────────────────────────────────────────────────┤
+│ Form Name:   TCI – Technology Confidence Index Results           │
+│ Form Type:   Embedded                                            │
+│ Submit Text: View My TCI Results →                               │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ FORM FIELDS (add in this order)                                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Field 1: First Name                                              │
+│ - Property: firstname (standard)                                 │
+│ - Required: Yes                                                  │
+│                                                                   │
+│ Field 2: Last Name                                               │
+│ - Property: lastname (standard)                                  │
+│ - Required: Yes                                                  │
+│                                                                   │
+│ Field 3: Business Email                                          │
+│ - Property: email (standard)                                     │
+│ - Required: Yes                                                  │
+│                                                                   │
+│ Field 4: Company Name                                            │
+│ - Property: company (standard)                                   │
+│ - Required: Yes                                                  │
+│                                                                   │
+│ Field 5: Job Title                                               │
+│ - Property: jobtitle (standard)                                  │
+│ - Required: Yes                                                  │
+│                                                                   │
+│ Field 6: TCI Status         ← HIDDEN FIELD                       │
+│ - Property: tci_status (custom)                                  │
+│ - Field Type: Hidden                                             │
+│ - Default Value: form_filled                                     │
+│                                                                   │
+│ Field 7: TCI Role           ← HIDDEN FIELD                       │
+│ - Property: tci_role (custom)                                    │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 8: TCI Industry       ← HIDDEN FIELD                       │
+│ - Property: tci_industry (custom)                                │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 9: TCI Revenue Range  ← HIDDEN FIELD                       │
+│ - Property: tci_revenue_range (custom)                           │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 10: TCI Employee Range ← HIDDEN FIELD                      │
+│ - Property: tci_employee_range (custom)                          │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 11: TCI Is SaaS       ← HIDDEN FIELD                       │
+│ - Property: tci_is_saas (custom)                                 │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 12: TCI Total Score   ← HIDDEN FIELD                       │
+│ - Property: tci_total_score (custom)                             │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 13: TCI Maturity Tier ← HIDDEN FIELD                       │
+│ - Property: tci_maturity_tier (custom)                           │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 14: TCI Q1 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q1_reliability (custom)                          │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 15: TCI Q2 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q2_resilience (custom)                           │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 16: TCI Q3 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q3_efficiency (custom)                           │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 17: TCI Q4 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q4_spend_roi (custom)                            │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 18: TCI Q5 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q5_security (custom)                             │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 19: TCI Q6 Score      ← HIDDEN FIELD                       │
+│ - Property: tci_q6_ai_strategy (custom)                          │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 20: TCI Q1 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q1_reliability_level (custom)                    │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 21: TCI Q2 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q2_resilience_level (custom)                     │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 22: TCI Q3 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q3_efficiency_level (custom)                     │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 23: TCI Q4 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q4_spend_roi_level (custom)                      │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 24: TCI Q5 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q5_security_level (custom)                       │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+│ Field 25: TCI Q6 Level      ← HIDDEN FIELD                       │
+│ - Property: tci_q6_ai_strategy_level (custom)                    │
+│ - Field Type: Hidden                                             │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ FORM OPTIONS                                                     │
+├─────────────────────────────────────────────────────────────────┤
+│ - Pre-populate fields with known values: ON                      │
+│ - Create new contacts for new emails: ON                         │
+│ - Update existing contact properties: ON                         │
+│ - GDPR consent: Add if required                                  │
+│ - Thank you message: NONE (results shown by the webpage)         │
+│ - Redirect after submit: NONE (handled by onFormSubmitted JS)    │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ EMBED CODE INSTRUCTIONS                                          │
+├─────────────────────────────────────────────────────────────────┤
+│ After saving the form, copy the HubSpot embed code.              │
+│                                                                   │
+│ In the TCI HTML file, find this comment inside the modal:        │
+│                                                                   │
+│   <!-- HUBSPOT FORM EMBED                                        │
+│        Replace this button with your HubSpot form embed code.   │
+│        In the form's onFormSubmitted callback, call:             │
+│            tciCloseModal(); tciShowResults();                    │
+│   -->                                                            │
+│                                                                   │
+│ Replace the comment AND the <button> below it with:              │
+│                                                                   │
+│   <script charset="utf-8" type="text/javascript"                 │
+│     src="//js.hsforms.net/forms/embed/v2.js"></script>           │
+│   <script>                                                       │
+│     hbspt.forms.create({                                         │
+│       region: "na1",                                             │
+│       portalId: "YOUR_PORTAL_ID",                                │
+│       formId: "YOUR_FORM_ID",                                    │
+│       onFormSubmitted: function() {                              │
+│         tciCloseModal();                                         │
+│         tciShowResults();                                        │
+│       }                                                          │
+│     });                                                          │
+│   </script>                                                      │
+│                                                                   │
+│ Replace YOUR_PORTAL_ID and YOUR_FORM_ID with actual values       │
+│ from the HubSpot form embed code.                                │
+└─────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 3: CREATE WORKFLOW #1 — FORM FILLED NOTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+Triggers when a contact submits the form but before results load.
+
+Go to: Automation → Workflows → Create Workflow
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW SETTINGS                                                │
+├─────────────────────────────────────────────────────────────────┤
+│ Name:     TCI – Form Submitted Notification                      │
+│ Type:     Contact-based                                          │
+│ Trigger:                                                         │
+│   - Property: TCI Status                                         │
+│   - Is equal to: form_filled                                     │
+│ Re-enrollment: OFF (notify once per contact)                     │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ACTION: Send Internal Email Notification                         │
+├─────────────────────────────────────────────────────────────────┤
+│ Send to:                                                         │
+│   lauren.hall@fortiumpartners.com                                │
+│   ed.valdez@fortiumpartners.com                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+EMAIL TEMPLATE — WORKFLOW #1:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: TCI Assessment Started – {{contact.firstname}} {{contact.lastname}} | {{contact.company}}
+
+Hi Lauren and Ed,
+
+A prospect has submitted the Technology Confidence Index form but
+has NOT yet viewed their results.
+
+CONTACT INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:     {{contact.firstname}} {{contact.lastname}}
+Email:    {{contact.email}}
+Company:  {{contact.company}}
+Title:    {{contact.jobtitle}}
+
+COMPANY PROFILE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Industry:       {{contact.tci_industry}}
+Revenue Range:  {{contact.tci_revenue_range}}
+Employees:      {{contact.tci_employee_range}}
+SaaS Company:   {{contact.tci_is_saas}}
+
+STATUS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Form submitted but TCI results NOT yet viewed.
+This prospect may need follow-up or may return to complete the
+assessment.
+
+Form Submitted: {{contact.tci_form_filled_date}}
+
+View contact in HubSpot: {{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Automated notification from the Fortium TCI Assessment Tool
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 4: CREATE WORKFLOW #2 — ASSESSMENT COMPLETED NOTIFICATION
+═══════════════════════════════════════════════════════════════════
+
+Triggers when a contact views their full TCI results report.
+
+Go to: Automation → Workflows → Create Workflow
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WORKFLOW SETTINGS                                                │
+├─────────────────────────────────────────────────────────────────┤
+│ Name:     TCI – Assessment Completed Notification                │
+│ Type:     Contact-based                                          │
+│ Trigger:                                                         │
+│   - Property: TCI Status                                         │
+│   - Is equal to: completed                                       │
+│ Re-enrollment: OFF (notify once per contact)                     │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ACTIONS (2 emails)                                               │
+├─────────────────────────────────────────────────────────────────┤
+│ Action 1: Send email to Lauren & Ed                              │
+│ Action 2: Send email to marketing@fortiumpartners.com            │
+└─────────────────────────────────────────────────────────────────┘
+
+EMAIL TEMPLATE — ACTION 1 (Lauren & Ed):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: TCI COMPLETED – {{contact.firstname}} {{contact.lastname}} | {{contact.tci_maturity_tier}} | Score: {{contact.tci_total_score}}/30
+
+Hi Lauren and Ed,
+
+A prospect has completed the Technology Confidence Index assessment
+and viewed their full results report.
+
+CONTACT INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:     {{contact.firstname}} {{contact.lastname}}
+Email:    {{contact.email}}
+Company:  {{contact.company}}
+Title:    {{contact.jobtitle}}
+
+COMPANY PROFILE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Industry:       {{contact.tci_industry}}
+Revenue Range:  {{contact.tci_revenue_range}}
+Employees:      {{contact.tci_employee_range}}
+SaaS Company:   {{contact.tci_is_saas}}
+
+TCI RESULTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total TCI Score:   {{contact.tci_total_score}} / 30
+Maturity Tier:     {{contact.tci_maturity_tier}}
+
+6-DIMENSION BREAKDOWN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Q1  Reliability:              {{contact.tci_q1_reliability}} / 5  —  {{contact.tci_q1_reliability_level}}
+Q2  Resilience:               {{contact.tci_q2_resilience}} / 5  —  {{contact.tci_q2_resilience_level}}
+Q3  Efficiency/Effectiveness: {{contact.tci_q3_efficiency}} / 5  —  {{contact.tci_q3_efficiency_level}}
+Q4  Technology Spend & ROI:   {{contact.tci_q4_spend_roi}} / 5  —  {{contact.tci_q4_spend_roi_level}}
+Q5  Security / Compliance:    {{contact.tci_q5_security}} / 5  —  {{contact.tci_q5_security_level}}
+Q6  AI Strategy & Impact:     {{contact.tci_q6_ai_strategy}} / 5  —  {{contact.tci_q6_ai_strategy_level}}
+
+MATURITY TIER REFERENCE:
+  0–12  = EMERGING     (Foundations Being Built)
+  13–18 = SCALING      (Capabilities Growing, Still Siloed)
+  19–24 = LEADING      (Technology Strategically Aligned)
+  25–30 = TRANSFORMING (Technology & AI as Competitive Differentiators)
+
+TIMELINE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Form Submitted:      {{contact.tci_form_filled_date}}
+Assessment Completed: {{contact.tci_completed_date}}
+
+View contact in HubSpot: {{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Automated notification from the Fortium TCI Assessment Tool
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+EMAIL TEMPLATE — ACTION 2 (marketing@fortiumpartners.com):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: New TCI Lead – {{contact.company}} | {{contact.tci_maturity_tier}} | Score {{contact.tci_total_score}}/30
+
+Hi,
+
+A new Technology Confidence Index assessment has been completed.
+
+CONTACT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{{contact.firstname}} {{contact.lastname}}
+{{contact.jobtitle}}
+{{contact.company}}
+{{contact.email}}
+
+TCI SNAPSHOT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Score:         {{contact.tci_total_score}} / 30
+Maturity Tier: {{contact.tci_maturity_tier}}
+Industry:      {{contact.tci_industry}}
+Revenue:       {{contact.tci_revenue_range}}
+Employees:     {{contact.tci_employee_range}}
+
+Lowest Scoring Dimensions (Priority Focus Areas):
+  Q1 Reliability:    {{contact.tci_q1_reliability}} / 5
+  Q2 Resilience:     {{contact.tci_q2_resilience}} / 5
+  Q3 Efficiency:     {{contact.tci_q3_efficiency}} / 5
+  Q4 Spend & ROI:    {{contact.tci_q4_spend_roi}} / 5
+  Q5 Security:       {{contact.tci_q5_security}} / 5
+  Q6 AI Strategy:    {{contact.tci_q6_ai_strategy}} / 5
+
+View in HubSpot: {{contact.link}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Automated notification from the Fortium TCI Assessment Tool
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 5: CONNECT THE HUBSPOT FORM TO THE TCI WEBPAGE
+═══════════════════════════════════════════════════════════════════
+
+After creating the form in Step 2, HubSpot will give you an embed
+code that looks like this:
+
+  <script charset="utf-8" type="text/javascript"
+    src="//js.hsforms.net/forms/embed/v2.js"></script>
+  <script>
+    hbspt.forms.create({
+      region: "na1",
+      portalId: "XXXXXXX",
+      formId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    });
+  </script>
+
+Add the onFormSubmitted callback so results appear after submit:
+
+  hbspt.forms.create({
+    region: "na1",
+    portalId: "XXXXXXX",
+    formId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    onFormSubmitted: function() {
+      tciCloseModal();
+      tciShowResults();
+    }
+  });
+
+In the TCI webpage HTML file, locate the modal section (~line 835)
+and replace the placeholder comment + temporary button with the
+embed code above.
+
+
+═══════════════════════════════════════════════════════════════════
+
+STEP 6: VERIFY TRACKING CODE IS INSTALLED
+═══════════════════════════════════════════════════════════════════
+
+If using HubSpot CMS to host the TCI page, tracking is automatic
+and no extra steps are needed.
+
+If hosting outside HubSpot CMS, go to:
+  Settings → Tracking & Analytics → Tracking Code
+  Copy the HubSpot tracking script and add it to the page <head>.
+
+
+═══════════════════════════════════════════════════════════════════
+
+CONTACT PROPERTY TOKENS — QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════
+
+Use these tokens in workflow emails and contact views:
+
+Standard Properties:
+  {{contact.firstname}}
+  {{contact.lastname}}
+  {{contact.email}}
+  {{contact.company}}
+  {{contact.jobtitle}}
+  {{contact.link}}
+
+TCI Tracking:
+  {{contact.tci_status}}
+  {{contact.tci_form_filled_date}}
+  {{contact.tci_completed_date}}
+
+TCI Demographics:
+  {{contact.tci_role}}
+  {{contact.tci_industry}}
+  {{contact.tci_revenue_range}}
+  {{contact.tci_employee_range}}
+  {{contact.tci_is_saas}}
+
+TCI Results:
+  {{contact.tci_total_score}}
+  {{contact.tci_maturity_tier}}
+
+TCI Scores:
+  {{contact.tci_q1_reliability}}
+  {{contact.tci_q2_resilience}}
+  {{contact.tci_q3_efficiency}}
+  {{contact.tci_q4_spend_roi}}
+  {{contact.tci_q5_security}}
+  {{contact.tci_q6_ai_strategy}}
+
+TCI Confidence Levels:
+  {{contact.tci_q1_reliability_level}}
+  {{contact.tci_q2_resilience_level}}
+  {{contact.tci_q3_efficiency_level}}
+  {{contact.tci_q4_spend_roi_level}}
+  {{contact.tci_q5_security_level}}
+  {{contact.tci_q6_ai_strategy_level}}
+
+
+═══════════════════════════════════════════════════════════════════
+
+ESTIMATED SETUP TIME
+═══════════════════════════════════════════════════════════════════
+
+  Create 22 custom properties:         20–25 minutes
+  Create HubSpot form:                 10–15 minutes
+  Embed form code in TCI webpage:       5 minutes
+  Create Workflow #1 (Form Filled):    10 minutes
+  Create Workflow #2 (Completed):      15 minutes
+  Test end-to-end:                     10 minutes
+  ─────────────────────────────────────────────────
+  Total:                            ~70–80 minutes
+
+
+═══════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+ISSUE: Properties not populating on the contact record
+→ Confirm all 22 custom properties exist with exact internal names
+→ Confirm the form field is mapped to the correct property
+→ Check HubSpot form submission activity on the contact record
+
+ISSUE: Workflows not triggering
+→ Verify the workflow is turned ON (not in Draft)
+→ Confirm trigger matches property value exactly (case-sensitive)
+→ Test with a brand new contact email — existing contacts may have
+  already enrolled and won't re-enroll unless re-enrollment is ON
+
+ISSUE: Hidden fields not passing data
+→ Confirm hidden field default values are set correctly in the form
+→ For score fields populated by JavaScript, verify the JS is
+  setting the hidden field values before form submission
+
+ISSUE: "View My TCI Results" button appears instead of HubSpot form
+→ The placeholder button is intentional until the HubSpot form
+  embed code is added. Follow Step 5 to replace it.
+
+ISSUE: Results don't appear after HubSpot form submission
+→ Confirm onFormSubmitted callback includes:
+    tciCloseModal(); tciShowResults();
+→ Check browser console (F12) for JavaScript errors
+
+═══════════════════════════════════════════════════════════════════
+© 2026 Fortium Partners | fortiumpartners.com | (972) 827-8137
+═══════════════════════════════════════════════════════════════════
