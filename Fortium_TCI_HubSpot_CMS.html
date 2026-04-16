@@ -1,1068 +1,913 @@
-<!-- Fortium Technology Confidence Index (TCI) - HubSpot CMS Compatible -->
-<!-- Paste this entire code into a Custom HTML Module in HubSpot -->
-
-<!-- Google Fonts - Noto Sans -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Chart.js for Radar Chart -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
-<div id="fortium-tci-app">
-<style>
-    /* ============================================================
-       Fortium TCI - Scoped Styles (HubSpot CMS Safe)
-       Brand: #083161 (Navy) | #2046b5 (Blue) | #15d16c (Green)
-    ============================================================ */
-    #fortium-tci-app * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    #fortium-tci-app {
-        font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        background: #ffffff;
-        line-height: 1.6;
-        color: #333;
-    }
-
-    #fortium-tci-app .tci-container {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0;
-    }
-
-    /* ---- Header ---- */
-    #fortium-tci-app .tci-header {
-        background: #f6f8f9;
-        padding: 60px 40px 40px 40px;
-        text-align: center;
-        border-bottom: 1px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .tci-header .eyebrow {
-        font-size: 0.85em;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: #2046b5;
-        margin-bottom: 14px;
-    }
-
-    #fortium-tci-app .tci-header h1 {
-        font-size: 2.6em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 14px;
-        line-height: 1.2;
-    }
-
-    #fortium-tci-app .tci-header .subtitle {
-        font-size: 1.2em;
-        color: #555;
-        font-weight: 400;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .executive-brief {
-        max-width: 880px;
-        margin: 0 auto 24px auto;
-        padding: 28px 32px;
-        background: linear-gradient(135deg, #f6f8f9 0%, #ffffff 100%);
-        border-left: 4px solid #2046b5;
-        border-radius: 6px;
-        font-size: 1.05em;
-        line-height: 1.8;
-        color: #333;
-        text-align: left;
-    }
-
-    #fortium-tci-app .executive-brief strong {
-        color: #2046b5;
-        font-weight: 700;
-    }
-
-    /* 6-question summary badges */
-    #fortium-tci-app .question-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        margin: 24px 0 10px 0;
-    }
-
-    #fortium-tci-app .q-badge {
-        background: #ffffff;
-        border: 2px solid #2046b5;
-        border-radius: 30px;
-        padding: 8px 18px;
-        font-size: 0.88em;
-        font-weight: 600;
-        color: #083161;
-        white-space: nowrap;
-    }
-
-    #fortium-tci-app .privacy-notice {
-        font-size: 0.8em;
-        color: #2046b5;
-        max-width: 880px;
-        margin: 20px auto 0 auto;
-        line-height: 1.6;
-        padding: 14px 20px;
-        background: #f0f5ff;
-        border-radius: 4px;
-        border: 1px solid #a6bfff;
-        text-align: left;
-    }
-
-    #fortium-tci-app .privacy-notice a {
-        color: #2046b5;
-        text-decoration: underline;
-        font-weight: 600;
-    }
-
-    /* ---- Main Content ---- */
-    #fortium-tci-app .tci-content {
-        padding: 60px 40px;
-        background: #ffffff;
-    }
-
-    #fortium-tci-app .section {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 40px;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .section-title {
-        font-size: 1.7em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 28px;
-        padding-bottom: 14px;
-        border-bottom: 3px solid #2046b5;
-    }
-
-    #fortium-tci-app .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-    }
-
-    #fortium-tci-app .form-group {
-        margin-bottom: 24px;
-    }
-
-    #fortium-tci-app .form-group label {
-        display: block;
-        font-weight: 600;
-        margin-bottom: 9px;
-        color: #083161;
-        font-size: 0.97em;
-    }
-
-    #fortium-tci-app input[type="text"],
-    #fortium-tci-app input[type="email"],
-    #fortium-tci-app select {
-        width: 100%;
-        padding: 13px 15px;
-        border: 2px solid #e0e0e0;
-        border-radius: 4px;
-        font-size: 1em;
-        font-family: 'Noto Sans', sans-serif;
-        transition: all 0.2s ease;
-        background: #ffffff;
-        color: #333;
-    }
-
-    #fortium-tci-app input[type="text"]:focus,
-    #fortium-tci-app input[type="email"]:focus,
-    #fortium-tci-app select:focus {
-        outline: none;
-        border-color: #2046b5;
-        box-shadow: 0 0 0 3px rgba(32, 70, 181, 0.1);
-    }
-
-    /* ---- Assessment Questions ---- */
-    #fortium-tci-app .question-card {
-        background: #f6f8f9;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 28px 32px;
-        margin-bottom: 24px;
-        transition: border-color 0.2s ease;
-    }
-
-    #fortium-tci-app .question-card.answered {
-        border-color: #2046b5;
-        border-left: 4px solid #2046b5;
-    }
-
-    #fortium-tci-app .question-number {
-        font-size: 0.78em;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: #2046b5;
-        margin-bottom: 6px;
-    }
-
-    #fortium-tci-app .question-label {
-        font-size: 1.1em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 8px;
-    }
-
-    #fortium-tci-app .question-statement {
-        font-size: 1.0em;
-        color: #333;
-        margin-bottom: 10px;
-        font-style: italic;
-    }
-
-    #fortium-tci-app .question-context {
-        font-size: 0.85em;
-        color: #666;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        padding: 10px 14px;
-        background: #ffffff;
-        border-radius: 4px;
-        border-left: 3px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .question-context strong {
-        color: #083161;
-    }
-
-    /* Score selector buttons */
-    #fortium-tci-app .score-selector {
-        display: flex;
-        gap: 0;
-        border-radius: 6px;
-        overflow: hidden;
-        border: 2px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .score-btn {
-        flex: 1;
-        padding: 12px 6px;
-        background: #ffffff;
-        border: none;
-        border-right: 1px solid #e0e0e0;
-        cursor: pointer;
-        font-family: 'Noto Sans', sans-serif;
-        font-size: 0.82em;
-        font-weight: 600;
-        color: #666;
-        text-align: center;
-        transition: all 0.15s ease;
-        line-height: 1.3;
-    }
-
-    #fortium-tci-app .score-btn:last-child {
-        border-right: none;
-    }
-
-    #fortium-tci-app .score-btn:hover {
-        background: #f0f5ff;
-        color: #2046b5;
-    }
-
-    #fortium-tci-app .score-btn.selected {
-        background: #2046b5;
-        color: #ffffff;
-    }
-
-    #fortium-tci-app .score-btn.selected-0 { background: #c0392b; }
-    #fortium-tci-app .score-btn.selected-1 { background: #e74c3c; }
-    #fortium-tci-app .score-btn.selected-2 { background: #e67e22; }
-    #fortium-tci-app .score-btn.selected-3 { background: #f39c12; color: #ffffff; }
-    #fortium-tci-app .score-btn.selected-4 { background: #2046b5; }
-    #fortium-tci-app .score-btn.selected-5 { background: #15d16c; }
-
-    #fortium-tci-app .score-labels {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 6px;
-        font-size: 0.75em;
-        color: #888;
-        padding: 0 2px;
-    }
-
-    /* Live Score Bar */
-    #fortium-tci-app .live-score-bar {
-        background: #f6f8f9;
-        border: 2px solid #2046b5;
-        border-radius: 8px;
-        padding: 24px 30px;
-        margin: 30px 0;
-        text-align: center;
-        position: sticky;
-        top: 20px;
-        z-index: 10;
-    }
-
-    #fortium-tci-app .live-score-bar .live-label {
-        font-size: 0.82em;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: #666;
-        margin-bottom: 4px;
-    }
-
-    #fortium-tci-app .live-score-display {
-        font-size: 2.8em;
-        font-weight: 700;
-        color: #083161;
-        line-height: 1;
-    }
-
-    #fortium-tci-app .live-score-max {
-        font-size: 1em;
-        color: #888;
-        font-weight: 500;
-    }
-
-    #fortium-tci-app .live-tier-badge {
-        display: inline-block;
-        margin-top: 8px;
-        padding: 5px 16px;
-        border-radius: 20px;
-        font-weight: 700;
-        font-size: 0.9em;
-        background: #e0e0e0;
-        color: #555;
-        transition: all 0.3s ease;
-    }
-
-    #fortium-tci-app .live-progress-track {
-        background: #e0e0e0;
-        border-radius: 10px;
-        height: 10px;
-        margin: 12px 0 8px 0;
-        overflow: hidden;
-    }
-
-    #fortium-tci-app .live-progress-fill {
-        height: 100%;
-        border-radius: 10px;
-        background: linear-gradient(90deg, #e74c3c, #f39c12, #2046b5, #15d16c);
-        width: 0%;
-        transition: width 0.4s ease;
-    }
-
-    /* ---- Buttons ---- */
-    #fortium-tci-app .submit-btn {
-        background: #2046b5;
-        color: #ffffff;
-        border: none;
-        padding: 18px 50px;
-        font-size: 1.2em;
-        font-weight: 700;
-        font-family: 'Noto Sans', sans-serif;
-        border-radius: 4px;
-        cursor: pointer;
-        width: 100%;
-        margin-top: 30px;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    #fortium-tci-app .submit-btn:hover {
-        background: #083161;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(32, 70, 181, 0.3);
-    }
-
-    #fortium-tci-app .submit-btn:disabled {
-        background: #b0b0b0;
-        cursor: not-allowed;
-        transform: none;
-        box-shadow: none;
-    }
-
-    #fortium-tci-app .pdf-download-btn {
-        background: #15d16c;
-        color: #ffffff;
-        border: none;
-        padding: 15px 40px;
-        font-size: 1.05em;
-        font-weight: 700;
-        font-family: 'Noto Sans', sans-serif;
-        border-radius: 4px;
-        cursor: pointer;
-        margin: 20px auto;
-        display: block;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    #fortium-tci-app .pdf-download-btn:hover {
-        background: #11b85e;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(21, 209, 108, 0.3);
-    }
-
-    /* ---- Modal ---- */
-    #fortium-tci-app .modal-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 99999;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #fortium-tci-app .modal-overlay.active {
-        display: flex;
-    }
-
-    #fortium-tci-app .modal-content {
-        background: #ffffff;
-        padding: 40px;
-        border-radius: 8px;
-        max-width: 560px;
-        width: 92%;
-        max-height: 90vh;
-        overflow-y: auto;
-        position: relative;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-
-    #fortium-tci-app .modal-header h2 {
-        font-size: 1.7em;
-        color: #083161;
-        margin-bottom: 8px;
-        font-weight: 700;
-    }
-
-    #fortium-tci-app .modal-header p {
-        color: #666;
-        font-size: 1em;
-        margin-bottom: 24px;
-    }
-
-    #fortium-tci-app .modal-close {
-        position: absolute;
-        top: 14px;
-        right: 18px;
-        background: none;
-        border: none;
-        font-size: 1.8em;
-        color: #888;
-        cursor: pointer;
-        line-height: 1;
-        font-weight: 300;
-    }
-
-    #fortium-tci-app .modal-close:hover {
-        color: #333;
-    }
-
-    /* ---- Results ---- */
-    #fortium-tci-app .tci-results {
-        display: none;
-        margin-top: 60px;
-    }
-
-    #fortium-tci-app .results-header {
-        background: linear-gradient(135deg, #2046b5 0%, #083161 100%);
-        color: #ffffff;
-        padding: 50px 40px;
-        text-align: center;
-        border-radius: 8px;
-        margin-bottom: 36px;
-    }
-
-    #fortium-tci-app .results-header .results-eyebrow {
-        font-size: 0.82em;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        opacity: 0.85;
-        margin-bottom: 10px;
-    }
-
-    #fortium-tci-app .results-header h2 {
-        font-size: 2em;
-        font-weight: 700;
-        margin-bottom: 18px;
-    }
-
-    #fortium-tci-app .tci-score-circle {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255,255,255,0.15);
-        border: 3px solid rgba(255,255,255,0.5);
-        border-radius: 50%;
-        width: 160px;
-        height: 160px;
-        margin: 20px auto;
-    }
-
-    #fortium-tci-app .tci-score-number {
-        font-size: 3.8em;
-        font-weight: 700;
-        line-height: 1;
-    }
-
-    #fortium-tci-app .tci-score-label {
-        font-size: 0.85em;
-        opacity: 0.85;
-    }
-
-    #fortium-tci-app .maturity-tier-badge {
-        display: inline-block;
-        margin: 16px auto 10px;
-        padding: 10px 30px;
-        border-radius: 30px;
-        font-size: 1.15em;
-        font-weight: 700;
-        border: 2px solid rgba(255,255,255,0.6);
-        background: rgba(255,255,255,0.15);
-    }
-
-    #fortium-tci-app .tier-description {
-        max-width: 700px;
-        margin: 12px auto 0;
-        font-size: 1.0em;
-        opacity: 0.95;
-        line-height: 1.7;
-    }
-
-    /* Maturity Roadmap */
-    #fortium-tci-app .maturity-roadmap {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 36px 40px;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .maturity-roadmap h3 {
-        font-size: 1.5em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 24px;
-        padding-bottom: 12px;
-        border-bottom: 3px solid #2046b5;
-    }
-
-    #fortium-tci-app .roadmap-track {
-        display: flex;
-        gap: 0;
-        border-radius: 6px;
-        overflow: hidden;
-        border: 1px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .roadmap-tier {
-        flex: 1;
-        padding: 18px 14px;
-        text-align: center;
-        position: relative;
-        background: #f9f9f9;
-        border-right: 1px solid #e0e0e0;
-        transition: all 0.3s ease;
-    }
-
-    #fortium-tci-app .roadmap-tier:last-child {
-        border-right: none;
-    }
-
-    #fortium-tci-app .roadmap-tier.current-tier {
-        background: #2046b5;
-        color: #ffffff;
-    }
-
-    #fortium-tci-app .roadmap-tier .tier-icon {
-        font-size: 1.5em;
-        display: block;
-        margin-bottom: 4px;
-    }
-
-    #fortium-tci-app .roadmap-tier .tier-name {
-        font-weight: 700;
-        font-size: 0.85em;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        display: block;
-        margin-bottom: 3px;
-    }
-
-    #fortium-tci-app .roadmap-tier .tier-range {
-        font-size: 0.75em;
-        opacity: 0.75;
-        display: block;
-        margin-bottom: 4px;
-    }
-
-    #fortium-tci-app .roadmap-tier .tier-tag {
-        font-size: 0.72em;
-        display: block;
-        line-height: 1.3;
-        opacity: 0.85;
-    }
-
-    #fortium-tci-app .roadmap-tier.current-tier .tier-name,
-    #fortium-tci-app .roadmap-tier.current-tier .tier-range,
-    #fortium-tci-app .roadmap-tier.current-tier .tier-tag {
-        opacity: 1;
-    }
-
-    #fortium-tci-app .you-are-here {
-        display: block;
-        background: #15d16c;
-        color: #ffffff;
-        font-size: 0.7em;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 10px;
-        margin: 5px auto 0;
-        width: fit-content;
-        letter-spacing: 0.5px;
-    }
-
-    /* Radar Chart */
-    #fortium-tci-app .radar-section {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 36px 40px;
-        margin-bottom: 30px;
-        text-align: center;
-    }
-
-    #fortium-tci-app .radar-section h3 {
-        font-size: 1.5em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 24px;
-        padding-bottom: 12px;
-        border-bottom: 3px solid #2046b5;
-        text-align: left;
-    }
-
-    #fortium-tci-app .radar-chart-wrapper {
-        max-width: 480px;
-        margin: 0 auto;
-    }
-
-    /* Dimension Breakdown */
-    #fortium-tci-app .breakdown-section {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 36px 40px;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .breakdown-section h3 {
-        font-size: 1.5em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 24px;
-        padding-bottom: 12px;
-        border-bottom: 3px solid #2046b5;
-    }
-
-    #fortium-tci-app .dimension-row {
-        display: grid;
-        grid-template-columns: 200px 1fr 80px 120px;
-        gap: 16px;
-        align-items: center;
-        padding: 16px 0;
-        border-bottom: 1px solid #f0f0f0;
-    }
-
-    #fortium-tci-app .dimension-row:last-child {
-        border-bottom: none;
-    }
-
-    #fortium-tci-app .dimension-row.header-row {
-        font-size: 0.78em;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: #888;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .dim-name {
-        font-weight: 600;
-        color: #083161;
-        font-size: 0.95em;
-    }
-
-    #fortium-tci-app .dim-bar-track {
-        background: #e0e0e0;
-        border-radius: 4px;
-        height: 12px;
-        overflow: hidden;
-    }
-
-    #fortium-tci-app .dim-bar-fill {
-        height: 100%;
-        border-radius: 4px;
-        transition: width 1s ease;
-    }
-
-    #fortium-tci-app .dim-score {
-        font-weight: 700;
-        font-size: 1.1em;
-        color: #083161;
-        text-align: center;
-    }
-
-    #fortium-tci-app .dim-level-badge {
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 12px;
-        font-size: 0.75em;
-        font-weight: 700;
-        text-align: center;
-        white-space: nowrap;
-    }
-
-    #fortium-tci-app .level-critical { background: #fde8e8; color: #c0392b; }
-    #fortium-tci-app .level-low      { background: #fef3e2; color: #e67e22; }
-    #fortium-tci-app .level-moderate { background: #fff8e1; color: #c9940a; }
-    #fortium-tci-app .level-high     { background: #e3ecff; color: #2046b5; }
-    #fortium-tci-app .level-leading  { background: #e6faf0; color: #0f9450; }
-
-    /* Recommendations */
-    #fortium-tci-app .recommendations-section {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        padding: 36px 40px;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .recommendations-section h3 {
-        font-size: 1.5em;
-        font-weight: 700;
-        color: #083161;
-        margin-bottom: 24px;
-        padding-bottom: 12px;
-        border-bottom: 3px solid #2046b5;
-    }
-
-    #fortium-tci-app .rec-card {
-        background: #f6f8f9;
-        border-left: 4px solid #2046b5;
-        border-radius: 4px;
-        padding: 20px 24px;
-        margin-bottom: 16px;
-    }
-
-    #fortium-tci-app .rec-card.priority-critical {
-        border-left-color: #c0392b;
-        background: #fff8f8;
-    }
-
-    #fortium-tci-app .rec-card.priority-low {
-        border-left-color: #e67e22;
-        background: #fffaf5;
-    }
-
-    #fortium-tci-app .rec-card.priority-moderate {
-        border-left-color: #f39c12;
-        background: #fffdf0;
-    }
-
-    #fortium-tci-app .rec-card.priority-high {
-        border-left-color: #2046b5;
-    }
-
-    #fortium-tci-app .rec-card.priority-leading {
-        border-left-color: #15d16c;
-        background: #f5fef9;
-    }
-
-    #fortium-tci-app .rec-card-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 10px;
-    }
-
-    #fortium-tci-app .rec-dimension {
-        font-weight: 700;
-        color: #083161;
-        font-size: 1.0em;
-    }
-
-    #fortium-tci-app .rec-text {
-        font-size: 0.97em;
-        line-height: 1.7;
-        color: #333;
-    }
-
-    /* Overall Recommendations */
-    #fortium-tci-app .overall-recs {
-        background: #f6f8f9;
-        border: 2px solid #2046b5;
-        border-radius: 8px;
-        padding: 36px 40px;
-        margin-bottom: 30px;
-    }
-
-    #fortium-tci-app .overall-recs h3 {
-        font-size: 1.5em;
-        font-weight: 700;
-        color: #2046b5;
-        margin-bottom: 24px;
-    }
-
-    #fortium-tci-app .overall-rec-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 16px;
-        padding: 14px 0;
-        border-bottom: 1px solid #e0e0e0;
-    }
-
-    #fortium-tci-app .overall-rec-item:last-child {
-        border-bottom: none;
-    }
-
-    #fortium-tci-app .rec-number {
-        background: #2046b5;
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 0.9em;
-        min-width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    #fortium-tci-app .rec-content strong {
-        display: block;
-        color: #083161;
-        font-size: 1.0em;
-        margin-bottom: 4px;
-    }
-
-    #fortium-tci-app .rec-content span {
-        font-size: 0.93em;
-        color: #555;
-        line-height: 1.6;
-    }
-
-    /* CTA Section */
-    #fortium-tci-app .cta-section {
-        background: linear-gradient(135deg, #083161 0%, #000000 100%);
-        color: #ffffff;
-        padding: 50px 40px;
-        text-align: center;
-        border-radius: 8px;
-        margin-top: 30px;
-    }
-
-    #fortium-tci-app .cta-section h3 {
-        font-size: 2em;
-        font-weight: 700;
-        margin-bottom: 16px;
-    }
-
-    #fortium-tci-app .cta-section p {
-        font-size: 1.1em;
-        margin-bottom: 30px;
-        line-height: 1.7;
-        opacity: 0.95;
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    #fortium-tci-app .cta-button {
-        display: inline-block;
-        background: #2046b5;
-        color: #ffffff;
-        padding: 17px 44px;
-        border-radius: 4px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 1.05em;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin: 6px 10px;
-    }
-
-    #fortium-tci-app .cta-button:hover {
-        background: #15d16c;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(21, 209, 108, 0.4);
-    }
-
-    #fortium-tci-app .cta-button.secondary {
-        background: transparent;
-        border: 2px solid rgba(255,255,255,0.6);
-    }
-
-    #fortium-tci-app .cta-button.secondary:hover {
-        background: rgba(255,255,255,0.1);
-        border-color: #ffffff;
-    }
-
-    /* Disclaimer */
-    #fortium-tci-app .results-disclaimer {
-        font-size: 0.84em;
-        color: #2046b5;
-        line-height: 1.6;
-        padding: 18px 22px;
-        background: #f0f5ff;
-        border-radius: 4px;
-        border: 1px solid #a6bfff;
-        margin: 20px 0;
-        text-align: left;
-    }
-
-    /* Footer */
-    #fortium-tci-app .tci-footer {
-        background: #083161;
-        color: #ffffff;
-        text-align: center;
-        padding: 28px 20px;
-        font-size: 0.92em;
-    }
-
-    #fortium-tci-app .tci-footer a {
-        color: #a6bfff;
-        text-decoration: none;
-        margin-left: 5px;
-    }
-
-    #fortium-tci-app .tci-footer a:hover {
-        color: #ffffff;
-        text-decoration: underline;
-    }
-
-    /* ---- Validation ---- */
-    #fortium-tci-app .validation-msg {
-        color: #c0392b;
-        font-size: 0.85em;
-        margin-top: 6px;
-        display: none;
-    }
-
-    #fortium-tci-app .question-card.error {
-        border-color: #e74c3c !important;
-        border-left-color: #e74c3c !important;
-    }
-
-    /* ---- Print / PDF ---- */
-    @media print {
-        #fortium-tci-app .tci-header,
-        #fortium-tci-app .tci-content > form,
-        #fortium-tci-app .live-score-bar,
-        #fortium-tci-app .submit-btn,
-        #fortium-tci-app .pdf-download-btn,
-        #fortium-tci-app .modal-overlay {
-            display: none !important;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Confidence Index | Fortium Partners</title>
+    <meta name="description" content="The Fortium Partners Technology Confidence Index (TCI) — a 6-question executive assessment that measures your organization's technology maturity and delivers personalized recommendations.">
+    <meta property="og:title" content="Technology Confidence Index | Fortium Partners">
+    <meta property="og:description" content="6 questions every executive should be able to answer. Discover your Technology Maturity Tier and get personalized recommendations.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* ============================================================
+           Fortium TCI — Full Webpage Styles
+           Brand: #083161 (Navy) | #2046b5 (Blue) | #15d16c (Green)
+        ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        #fortium-tci-app .tci-results {
-            display: block !important;
-            margin-top: 0;
+        html {
+            scroll-behavior: smooth;
         }
 
-        #fortium-tci-app .roadmap-tier.current-tier {
-            border: 3px solid #2046b5 !important;
-        }
-    }
-
-    /* ---- Responsive ---- */
-    @media (max-width: 768px) {
-        #fortium-tci-app .tci-header {
-            padding: 36px 20px;
+        body {
+            font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            line-height: 1.6;
+            color: #333333;
+            font-size: 16px;
         }
 
-        #fortium-tci-app .tci-header h1 {
-            font-size: 1.9em;
+        /* ---- Page Header ---- */
+        .page-header {
+            background: #083161;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        #fortium-tci-app .tci-content {
-            padding: 36px 20px;
+        .page-header .logo-text {
+            color: #ffffff;
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
         }
 
-        #fortium-tci-app .section {
-            padding: 24px 18px;
+        .page-header .header-tagline {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.82em;
         }
 
-        #fortium-tci-app .grid-2 {
-            grid-template-columns: 1fr;
-        }
-
-        #fortium-tci-app .score-btn {
-            font-size: 0.72em;
-            padding: 10px 3px;
-        }
-
-        #fortium-tci-app .question-badges {
-            gap: 7px;
-        }
-
-        #fortium-tci-app .roadmap-track {
-            flex-direction: column;
-        }
-
-        #fortium-tci-app .roadmap-tier {
-            border-right: none;
+        /* ---- Hero / Intro ---- */
+        .tci-hero {
+            background: #f6f8f9;
+            padding: 70px 40px 50px;
+            text-align: center;
             border-bottom: 1px solid #e0e0e0;
         }
 
-        #fortium-tci-app .dimension-row {
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        .tci-hero .eyebrow {
+            font-size: 0.82em;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #2046b5;
+            margin-bottom: 14px;
         }
 
-        #fortium-tci-app .dimension-row.header-row {
+        .tci-hero h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 14px;
+            line-height: 1.15;
+        }
+
+        .tci-hero .hero-subtitle {
+            font-size: 1.25em;
+            color: #555555;
+            font-weight: 400;
+            margin-bottom: 36px;
+        }
+
+        .executive-brief {
+            max-width: 860px;
+            margin: 0 auto 26px auto;
+            padding: 28px 34px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+            border-left: 4px solid #2046b5;
+            border-radius: 6px;
+            font-size: 1.05em;
+            line-height: 1.85;
+            color: #333;
+            text-align: left;
+        }
+
+        .executive-brief strong {
+            color: #2046b5;
+            font-weight: 700;
+        }
+
+        .question-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 28px 0 16px;
+        }
+
+        .q-badge {
+            background: #ffffff;
+            border: 2px solid #2046b5;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 0.87em;
+            font-weight: 600;
+            color: #083161;
+            white-space: nowrap;
+        }
+
+        .privacy-notice {
+            font-size: 0.8em;
+            color: #3a5bb5;
+            max-width: 860px;
+            margin: 22px auto 0;
+            line-height: 1.65;
+            padding: 14px 20px;
+            background: #f0f5ff;
+            border-radius: 4px;
+            border: 1px solid #c0d0ff;
+            text-align: left;
+        }
+
+        .privacy-notice a {
+            color: #2046b5;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* ---- Main Layout ---- */
+        .tci-main {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 42px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.65em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid #2046b5;
+        }
+
+        /* ---- Form Fields ---- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #083161;
+            font-size: 0.96em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: 'Noto Sans', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+            color: #333;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #2046b5;
+            box-shadow: 0 0 0 3px rgba(32, 70, 181, 0.12);
+        }
+
+        input.field-error,
+        select.field-error {
+            border-color: #e74c3c !important;
+        }
+
+        /* ---- Question Cards ---- */
+        .question-card {
+            background: #f8f9fb;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px 34px;
+            margin-bottom: 22px;
+            border-left: 4px solid #e0e0e0;
+            transition: border-color 0.2s;
+        }
+
+        .question-card.answered {
+            border-left-color: #2046b5;
+        }
+
+        .question-card.card-error {
+            border-left-color: #e74c3c;
+            background: #fff8f8;
+        }
+
+        .question-number {
+            font-size: 0.76em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #2046b5;
+            margin-bottom: 6px;
+        }
+
+        .question-label {
+            font-size: 1.08em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .question-statement {
+            font-size: 0.98em;
+            color: #444;
+            margin-bottom: 12px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .question-context {
+            font-size: 0.84em;
+            color: #666;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border-radius: 4px;
+            border-left: 3px solid #dde4f5;
+        }
+
+        .question-context strong {
+            color: #083161;
+        }
+
+        /* Score selector */
+        .score-selector {
+            display: flex;
+            gap: 0;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+
+        .score-btn {
+            flex: 1;
+            padding: 12px 4px;
+            background: #ffffff;
+            border: none;
+            border-right: 1px solid #e0e0e0;
+            cursor: pointer;
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #777;
+            text-align: center;
+            transition: background 0.12s, color 0.12s;
+            line-height: 1.3;
+        }
+
+        .score-btn:last-child { border-right: none; }
+        .score-btn:hover { background: #f0f5ff; color: #2046b5; }
+
+        /* Selected color states */
+        .score-btn.sel-0 { background: #c0392b; color: #fff; }
+        .score-btn.sel-1 { background: #e74c3c; color: #fff; }
+        .score-btn.sel-2 { background: #e67e22; color: #fff; }
+        .score-btn.sel-3 { background: #f39c12; color: #fff; }
+        .score-btn.sel-4 { background: #2046b5; color: #fff; }
+        .score-btn.sel-5 { background: #15d16c; color: #fff; }
+
+        .score-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.73em;
+            color: #999;
+            padding: 0 2px;
+        }
+
+        .validation-msg {
+            color: #c0392b;
+            font-size: 0.84em;
+            margin-top: 8px;
             display: none;
         }
 
-        #fortium-tci-app .results-header {
-            padding: 36px 22px;
+        /* ---- Live Score Bar ---- */
+        .live-score-bar {
+            background: #f6f8f9;
+            border: 2px solid #2046b5;
+            border-radius: 8px;
+            padding: 26px 32px;
+            margin: 32px 0;
+            text-align: center;
         }
 
-        #fortium-tci-app .recommendations-section,
-        #fortium-tci-app .breakdown-section,
-        #fortium-tci-app .overall-recs,
-        #fortium-tci-app .maturity-roadmap,
-        #fortium-tci-app .radar-section {
-            padding: 24px 18px;
+        .live-score-label {
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 4px;
         }
 
-        #fortium-tci-app .tci-score-number {
+        .live-score-display {
             font-size: 3em;
+            font-weight: 700;
+            color: #083161;
+            line-height: 1;
         }
-    }
-</style>
 
-<div class="tci-container">
+        .live-score-max {
+            font-size: 1.1em;
+            color: #aaa;
+            font-weight: 400;
+        }
 
-    <!-- ===== HEADER ===== -->
-    <div class="tci-header">
-        <div class="eyebrow">Fortium Partners &nbsp;|&nbsp; Executive Assessment</div>
+        .live-progress-track {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 12px 0 8px;
+            overflow: hidden;
+        }
+
+        .live-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #e74c3c 0%, #f39c12 40%, #2046b5 70%, #15d16c 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .live-tier-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.88em;
+            background: #e0e0e0;
+            color: #555;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ---- Submit Button ---- */
+        .submit-btn {
+            background: #2046b5;
+            color: #ffffff;
+            border: none;
+            padding: 19px 50px;
+            font-size: 1.18em;
+            font-weight: 700;
+            font-family: 'Noto Sans', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            background: #083161;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(32, 70, 181, 0.3);
+        }
+
+        /* ---- Modal ---- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            padding: 44px;
+            border-radius: 8px;
+            max-width: 560px;
+            width: 92%;
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.28);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 1.9em;
+            color: #aaa;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover { color: #333; }
+
+        .modal-box h2 {
+            font-size: 1.7em;
+            color: #083161;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .modal-box p {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 26px;
+            line-height: 1.65;
+        }
+
+        /* Temp reveal button inside modal (replace with HubSpot form) */
+        .modal-reveal-btn {
+            background: #2046b5;
+            color: #fff;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.05em;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Noto Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+
+        .modal-reveal-btn:hover { background: #083161; }
+
+        /* ---- Results Section ---- */
+        .tci-results {
+            display: none;
+            margin-top: 60px;
+        }
+
+        /* Results header */
+        .results-hero {
+            background: linear-gradient(135deg, #2046b5 0%, #083161 100%);
+            color: #ffffff;
+            padding: 54px 44px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 34px;
+        }
+
+        .results-hero .results-eyebrow {
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .results-hero h2 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .score-circle {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.14);
+            border: 3px solid rgba(255,255,255,0.45);
+            border-radius: 50%;
+            width: 158px;
+            height: 158px;
+            margin: 18px auto;
+        }
+
+        .score-circle .big-number {
+            font-size: 3.8em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-circle .score-sub {
+            font-size: 0.84em;
+            opacity: 0.82;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            margin: 16px auto 12px;
+            padding: 10px 32px;
+            border-radius: 30px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.55);
+            background: rgba(255,255,255,0.14);
+        }
+
+        .tier-desc {
+            max-width: 680px;
+            margin: 12px auto 0;
+            font-size: 1.0em;
+            opacity: 0.94;
+            line-height: 1.72;
+        }
+
+        /* Maturity Roadmap */
+        .results-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 38px 42px;
+            margin-bottom: 28px;
+        }
+
+        .results-card h3 {
+            font-size: 1.45em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #2046b5;
+        }
+
+        .roadmap-track {
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .roadmap-tier {
+            flex: 1;
+            padding: 20px 14px;
+            text-align: center;
+            background: #f9f9f9;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .roadmap-tier:last-child { border-right: none; }
+
+        .roadmap-tier.current {
+            background: #2046b5;
+            color: #ffffff;
+        }
+
+        .roadmap-tier .t-icon  { font-size: 1.55em; display: block; margin-bottom: 5px; }
+        .roadmap-tier .t-name  { font-weight: 700; font-size: 0.84em; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 3px; }
+        .roadmap-tier .t-range { font-size: 0.74em; display: block; margin-bottom: 3px; opacity: 0.72; }
+        .roadmap-tier .t-tag   { font-size: 0.72em; display: block; line-height: 1.35; opacity: 0.82; }
+
+        .you-are-here {
+            display: inline-block;
+            background: #15d16c;
+            color: #fff;
+            font-size: 0.68em;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 10px;
+            margin-top: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        /* Radar Chart */
+        .radar-wrapper {
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* Dimension table */
+        .dim-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dim-table thead th {
+            font-size: 0.76em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            padding: 0 0 10px;
+            border-bottom: 2px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .dim-table thead th:nth-child(3),
+        .dim-table thead th:nth-child(4) { text-align: center; }
+
+        .dim-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dim-table tbody tr:last-child { border-bottom: none; }
+
+        .dim-table tbody td {
+            padding: 14px 8px 14px 0;
+            vertical-align: middle;
+        }
+
+        .dim-name { font-weight: 600; color: #083161; font-size: 0.95em; }
+
+        .bar-track {
+            background: #e8e8e8;
+            border-radius: 4px;
+            height: 11px;
+            overflow: hidden;
+            min-width: 120px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .dim-score-cell { text-align: center; font-weight: 700; color: #083161; }
+
+        .conf-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.74em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .conf-0, .conf-1 { background: #fde8e8; color: #b02020; }
+        .conf-2           { background: #fef3e2; color: #c06010; }
+        .conf-3           { background: #fff8e1; color: #9a7000; }
+        .conf-4           { background: #e3ecff; color: #1a3a9a; }
+        .conf-5           { background: #e6faf0; color: #0d7a40; }
+
+        .dim-total-row {
+            background: #083161;
+            color: #fff;
+            border-radius: 6px;
+            padding: 18px 24px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.05em;
+        }
+
+        /* Recommendations */
+        .rec-card {
+            border-left: 4px solid #2046b5;
+            background: #f6f8f9;
+            border-radius: 4px;
+            padding: 20px 26px;
+            margin-bottom: 16px;
+        }
+
+        .rec-card.p-critical { border-left-color: #c0392b; background: #fff8f8; }
+        .rec-card.p-low      { border-left-color: #e67e22; background: #fffaf5; }
+        .rec-card.p-moderate { border-left-color: #f39c12; background: #fffdf0; }
+        .rec-card.p-high     { border-left-color: #2046b5; }
+        .rec-card.p-leading  { border-left-color: #15d16c; background: #f5fef9; }
+
+        .rec-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .rec-dim-name { font-weight: 700; color: #083161; font-size: 1.0em; }
+        .rec-text     { font-size: 0.97em; line-height: 1.72; color: #333; }
+
+        /* Overall recommendations */
+        .overall-recs-box {
+            background: #f6f8f9;
+            border: 2px solid #2046b5;
+            border-radius: 8px;
+            padding: 38px 42px;
+            margin-bottom: 28px;
+        }
+
+        .overall-recs-box h3 {
+            font-size: 1.45em;
+            font-weight: 700;
+            color: #2046b5;
+            margin-bottom: 24px;
+        }
+
+        .overall-rec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #dde6f5;
+        }
+
+        .overall-rec-item:last-child { border-bottom: none; }
+
+        .rec-num {
+            background: #2046b5;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.88em;
+            min-width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rec-body strong { display: block; color: #083161; margin-bottom: 4px; font-size: 1.0em; }
+        .rec-body span   { font-size: 0.93em; color: #555; line-height: 1.65; }
+
+        /* Disclaimer */
+        .disclaimer {
+            font-size: 0.83em;
+            color: #3a5bb5;
+            line-height: 1.65;
+            padding: 18px 22px;
+            background: #f0f5ff;
+            border-radius: 4px;
+            border: 1px solid #c0d0ff;
+            margin: 4px 0 28px;
+        }
+
+        /* PDF button */
+        .pdf-btn {
+            background: #15d16c;
+            color: #fff;
+            border: none;
+            padding: 15px 42px;
+            font-size: 1.05em;
+            font-weight: 700;
+            font-family: 'Noto Sans', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto 28px;
+            transition: background 0.2s, transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pdf-btn:hover { background: #11b85e; transform: translateY(-2px); }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #083161 0%, #000000 100%);
+            color: #ffffff;
+            padding: 54px 44px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 50px;
+        }
+
+        .cta-section h3 { font-size: 2em; font-weight: 700; margin-bottom: 16px; }
+
+        .cta-section p {
+            font-size: 1.1em;
+            margin: 0 auto 32px;
+            line-height: 1.72;
+            opacity: 0.95;
+            max-width: 680px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #2046b5;
+            color: #fff;
+            padding: 17px 44px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05em;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 6px 10px;
+        }
+
+        .cta-btn:hover {
+            background: #15d16c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21,209,108,0.4);
+        }
+
+        .cta-btn.outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.55);
+        }
+
+        .cta-btn.outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        /* ---- Page Footer ---- */
+        .page-footer {
+            background: #083161;
+            color: rgba(255,255,255,0.85);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.9em;
+        }
+
+        .page-footer a {
+            color: #a6bfff;
+            text-decoration: none;
+            margin: 0 4px;
+        }
+
+        .page-footer a:hover { color: #fff; text-decoration: underline; }
+
+        /* ---- Print ---- */
+        @media print {
+            .page-header, .tci-hero, form, .live-score-bar,
+            .submit-btn, .pdf-btn, .modal-overlay, .cta-section { display: none !important; }
+            .tci-results { display: block !important; margin-top: 0 !important; }
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 768px) {
+            .tci-hero { padding: 44px 20px 36px; }
+            .tci-hero h1 { font-size: 2em; }
+            .tci-main { padding: 36px 20px; }
+            .section-card { padding: 26px 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .question-card { padding: 22px 18px; }
+            .score-btn { font-size: 0.74em; padding: 10px 2px; }
+            .roadmap-track { flex-direction: column; }
+            .roadmap-tier { border-right: none; border-bottom: 1px solid #e0e0e0; }
+            .results-hero { padding: 38px 22px; }
+            .results-card, .overall-recs-box { padding: 26px 20px; }
+            .cta-section { padding: 40px 22px; }
+            .dim-table thead { display: none; }
+            .dim-table tbody td { display: block; padding: 6px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <header class="page-header">
+        <a href="https://www.fortiumpartners.com" class="logo-text">Fortium Partners</a>
+        <span class="header-tagline">Technology Leadership-as-a-Service</span>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="tci-hero">
+        <div class="eyebrow">Fortium Partners &nbsp;&bull;&nbsp; Executive Assessment Tool</div>
         <h1>Technology Confidence Index</h1>
-        <p class="subtitle">6 Questions Every Executive Should Be Able to Answer</p>
+        <p class="hero-subtitle">6 Questions Every Executive Should Be Able to Answer</p>
 
         <div class="executive-brief">
             <strong>What is the TCI?</strong> The Technology Confidence Index is a 6-question executive assessment designed for CEOs, CFOs, CHROs, and PE Operating Partners. It measures your organizational confidence across six technology dimensions that drive business performance, risk posture, and competitive advantage.<br><br>
@@ -1082,14 +927,14 @@
         <div class="privacy-notice">
             <strong>Privacy Notice:</strong> The information you provide is used solely to generate your personalized TCI report. Fortium Partners LP will not share your data with third parties. By submitting this assessment, you agree to our <a href="https://www.fortiumpartners.com/privacy-policy" target="_blank">Privacy Policy</a> and consent to receive follow-up communications related to your results.
         </div>
-    </div>
+    </section>
 
-    <!-- ===== FORM ===== -->
-    <div class="tci-content">
+    <!-- ===== MAIN FORM ===== -->
+    <main class="tci-main">
         <form id="tciForm" novalidate>
 
             <!-- Section 1: About You -->
-            <div class="section">
+            <div class="section-card">
                 <h2 class="section-title">Section 1: About You</h2>
                 <div class="grid-2">
                     <div class="form-group">
@@ -1150,11 +995,11 @@
                         <select id="tciRevenue" required>
                             <option value="">Select Revenue Range</option>
                             <option>Under $10M</option>
-                            <option>$10M – $25M</option>
-                            <option>$25M – $50M</option>
-                            <option>$50M – $100M</option>
-                            <option>$100M – $250M</option>
-                            <option>$250M – $500M</option>
+                            <option>$10M &ndash; $25M</option>
+                            <option>$25M &ndash; $50M</option>
+                            <option>$50M &ndash; $100M</option>
+                            <option>$100M &ndash; $250M</option>
+                            <option>$250M &ndash; $500M</option>
                             <option>$500M+</option>
                         </select>
                     </div>
@@ -1164,12 +1009,12 @@
                         <label for="tciEmployees">Number of Employees *</label>
                         <select id="tciEmployees" required>
                             <option value="">Select Employee Range</option>
-                            <option>1 – 25 (Micro)</option>
-                            <option>26 – 100 (Small)</option>
-                            <option>101 – 500 (Mid-Market Lower)</option>
-                            <option>501 – 1,000 (Mid-Market)</option>
-                            <option>1,001 – 5,000 (Mid-Market Upper)</option>
-                            <option>5,001 – 10,000 (Enterprise Lower)</option>
+                            <option>1 &ndash; 25 (Micro)</option>
+                            <option>26 &ndash; 100 (Small)</option>
+                            <option>101 &ndash; 500 (Mid-Market Lower)</option>
+                            <option>501 &ndash; 1,000 (Mid-Market)</option>
+                            <option>1,001 &ndash; 5,000 (Mid-Market Upper)</option>
+                            <option>5,001 &ndash; 10,000 (Enterprise Lower)</option>
                             <option>10,001+ (Enterprise)</option>
                         </select>
                     </div>
@@ -1185,21 +1030,19 @@
             </div>
 
             <!-- Section 2: Assessment -->
-            <div class="section">
+            <div class="section-card">
                 <h2 class="section-title">Section 2: The 6-Question Assessment</h2>
-                <p style="color:#555; margin-bottom:28px; font-size:0.97em; line-height:1.7;">
+                <p style="color:#555;margin-bottom:28px;font-size:0.97em;line-height:1.72;">
                     Rate your confidence for each dimension on a scale of <strong>0 to 5</strong>.
-                    Be honest — this assessment is most valuable when it reflects your true current state, not your aspirational state.
+                    Be honest &mdash; this assessment is most valuable when it reflects your true current state, not your aspirational state.
                 </p>
 
-                <!-- Q1 Reliability -->
+                <!-- Q1 -->
                 <div class="question-card" id="qCard1">
                     <div class="question-number">Q1 &nbsp;&bull;&nbsp; Reliability</div>
                     <div class="question-label">Are we RELIABLE? &mdash; Can we count on our technology 24/7/365?</div>
                     <div class="question-statement">"Our technology is reliable. We can count on it 24/7/365."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> System uptime, infrastructure stability, vendor SLA performance, incident frequency, and performance monitoring.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> System uptime, infrastructure stability, vendor SLA performance, incident frequency, and performance monitoring.</div>
                     <div class="score-selector" data-q="1">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1208,21 +1051,16 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q1Error">Please select a score for this question.</div>
                 </div>
 
-                <!-- Q2 Resilience -->
+                <!-- Q2 -->
                 <div class="question-card" id="qCard2">
                     <div class="question-number">Q2 &nbsp;&bull;&nbsp; Resilience</div>
                     <div class="question-label">Are we RESILIENT? &mdash; Can we recover quickly if our technology fails?</div>
                     <div class="question-statement">"If our technology fails, our organization can recover and continue operations quickly with limited adverse effects on the business."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> Business continuity planning, disaster recovery, RTO/RPO definitions, incident response testing, and redundancy.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> Business continuity planning, disaster recovery, RTO/RPO definitions, incident response testing, and redundancy.</div>
                     <div class="score-selector" data-q="2">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1231,21 +1069,16 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q2Error">Please select a score for this question.</div>
                 </div>
 
-                <!-- Q3 Efficiency -->
+                <!-- Q3 -->
                 <div class="question-card" id="qCard3">
                     <div class="question-number">Q3 &nbsp;&bull;&nbsp; Efficiency / Effectiveness</div>
                     <div class="question-label">Are we EFFICIENT &amp; EFFECTIVE? &mdash; Does our technology enable us to meet our business goals?</div>
                     <div class="question-statement">"Our organization has the optimal technology solutions that enable our operations to meet our business goals and objectives."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> Business-technology alignment, system integration, data quality, digital workflow maturity, technical debt, and change management.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> Business-technology alignment, system integration, data quality, digital workflow maturity, technical debt, and change management.</div>
                     <div class="score-selector" data-q="3">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1254,21 +1087,16 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q3Error">Please select a score for this question.</div>
                 </div>
 
-                <!-- Q4 Spend & ROI -->
+                <!-- Q4 -->
                 <div class="question-card" id="qCard4">
                     <div class="question-number">Q4 &nbsp;&bull;&nbsp; Technology Spend &amp; ROI</div>
                     <div class="question-label">Are we SPENDING WISELY? &mdash; Do our technology investments deliver measurable ROI?</div>
                     <div class="question-statement">"Our organization spends on the right technologies for the right amounts and provides a measurable ROI (Return on Investment)."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> Budget transparency, contract management, license utilization, ROI tracking, investment prioritization, and vendor benchmarking.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> Budget transparency, contract management, license utilization, ROI tracking, investment prioritization, and vendor benchmarking.</div>
                     <div class="score-selector" data-q="4">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1277,21 +1105,16 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q4Error">Please select a score for this question.</div>
                 </div>
 
-                <!-- Q5 Security -->
+                <!-- Q5 -->
                 <div class="question-card" id="qCard5">
                     <div class="question-number">Q5 &nbsp;&bull;&nbsp; Security / Compliance</div>
                     <div class="question-label">Are we SECURE? &mdash; Do we have safeguards to manage obligations and mitigate risks?</div>
                     <div class="question-statement">"We have measures and safeguards to manage our obligations and mitigate risks."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> Cybersecurity program maturity, compliance framework (NIST, ISO, SOC 2), incident response, third-party risk, and board-level oversight.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> Cybersecurity program maturity, compliance framework (NIST, ISO, SOC 2), incident response, third-party risk, and board-level oversight.</div>
                     <div class="score-selector" data-q="5">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1300,21 +1123,16 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q5Error">Please select a score for this question.</div>
                 </div>
 
-                <!-- Q6 AI -->
+                <!-- Q6 -->
                 <div class="question-card" id="qCard6">
                     <div class="question-number">Q6 &nbsp;&bull;&nbsp; AI Strategy &amp; Business Impact</div>
                     <div class="question-label">Is AI ALIGNED to our strategy? &mdash; Is AI delivering measurable competitive advantage?</div>
                     <div class="question-statement">"Our organization has a clearly defined AI strategy that is aligned to business priorities and is delivering measurable competitive advantage."</div>
-                    <div class="question-context">
-                        <strong>Consider:</strong> AI governance, executive ownership, identified use cases with measurable ROI, enterprise-wide integration, and board-level AI risk visibility.
-                    </div>
+                    <div class="question-context"><strong>Consider:</strong> AI governance, executive ownership, identified use cases with measurable ROI, enterprise-wide integration, and board-level AI risk visibility.</div>
                     <div class="score-selector" data-q="6">
                         <button type="button" class="score-btn" data-score="0">0<br><small>Don't Know</small></button>
                         <button type="button" class="score-btn" data-score="1">1<br><small>Least</small></button>
@@ -1323,17 +1141,14 @@
                         <button type="button" class="score-btn" data-score="4">4<br><small>High</small></button>
                         <button type="button" class="score-btn" data-score="5">5<br><small>Most</small></button>
                     </div>
-                    <div class="score-labels">
-                        <span>No Visibility</span>
-                        <span>Most Confident</span>
-                    </div>
+                    <div class="score-labels"><span>No Visibility</span><span>Most Confident</span></div>
                     <div class="validation-msg" id="q6Error">Please select a score for this question.</div>
                 </div>
             </div>
 
             <!-- Live Score Bar -->
-            <div class="live-score-bar" id="liveScoreBar">
-                <div class="live-label">Your Current TCI Score</div>
+            <div class="live-score-bar">
+                <div class="live-score-label">Your Current TCI Score</div>
                 <div>
                     <span class="live-score-display" id="liveScoreNum">0</span>
                     <span class="live-score-max"> / 30</span>
@@ -1344,633 +1159,539 @@
                 <span class="live-tier-badge" id="liveTierBadge">Answer the questions above</span>
             </div>
 
-            <button type="submit" class="submit-btn" id="tciSubmitBtn">
-                Get My Technology Confidence Index Report &rarr;
-            </button>
+            <button type="submit" class="submit-btn">Get My Technology Confidence Index Report &rarr;</button>
         </form>
 
         <!-- ===== MODAL ===== -->
-        <div class="modal-overlay" id="tciModal">
-            <div class="modal-content">
+        <div class="modal-overlay" id="tciModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-box">
                 <button class="modal-close" onclick="tciCloseModal()" aria-label="Close">&times;</button>
-                <div class="modal-header">
-                    <h2>Your TCI Results Are Ready</h2>
-                    <p>Confirm your details below to receive your full Technology Confidence Index report and personalized recommendations.</p>
-                </div>
-                <!-- HubSpot Form Embed - Replace with your HubSpot form embed code -->
-                <div id="tciHubspotFormContainer">
-                    <!--
-                        HUBSPOT FORM EMBED:
-                        Replace this comment block with your HubSpot form embed script.
-                        Example:
-                        <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
-                        <script>
-                          hbspt.forms.create({
-                            region: "na1",
-                            portalId: "YOUR_PORTAL_ID",
-                            formId: "YOUR_FORM_ID",
-                            onFormSubmitted: function() {
-                              tciCloseModal();
-                              tciShowResults();
-                            }
-                          });
-                        </script>
-                    -->
-                    <!-- TEMPORARY: Direct reveal button (remove after HubSpot form is connected) -->
-                    <p style="color:#555; font-size:0.95em; margin-bottom:20px; line-height:1.6;">
-                        A Fortium Partners advisor will follow up with insights tailored to your industry and maturity tier.
-                    </p>
-                    <button type="button" onclick="tciCloseModal(); tciShowResults();"
-                        style="background:#2046b5;color:#fff;border:none;padding:16px 40px;font-size:1.05em;font-weight:700;border-radius:4px;cursor:pointer;width:100%;font-family:'Noto Sans',sans-serif;text-transform:uppercase;letter-spacing:0.5px;">
-                        View My TCI Results &rarr;
-                    </button>
-                </div>
+                <h2 id="modalTitle">Your TCI Results Are Ready</h2>
+                <p>Confirm your details below to receive your full Technology Confidence Index report and personalized recommendations. A Fortium Partners advisor will follow up with insights tailored to your industry and maturity tier.</p>
+
+                <!--
+                    HUBSPOT FORM EMBED
+                    ==================
+                    Replace this button with your HubSpot form embed code.
+                    In the form's onFormSubmitted callback, call:
+                        tciCloseModal(); tciShowResults();
+
+                    Example:
+                    <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+                    <script>
+                      hbspt.forms.create({
+                        region: "na1",
+                        portalId: "YOUR_PORTAL_ID",
+                        formId: "YOUR_FORM_ID",
+                        onFormSubmitted: function() {
+                          tciCloseModal();
+                          tciShowResults();
+                        }
+                      });
+                    </script>
+                -->
+                <button class="modal-reveal-btn" onclick="tciCloseModal(); tciShowResults();">
+                    View My TCI Results &rarr;
+                </button>
             </div>
         </div>
 
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
 
-            <button onclick="window.print()" class="pdf-download-btn">&#128196; Download PDF Report (Print to PDF)</button>
+            <button onclick="window.print()" class="pdf-btn">&#128196; Download PDF Report (Print to PDF)</button>
 
-            <!-- Results Header -->
-            <div class="results-header">
+            <!-- Score Header -->
+            <div class="results-hero">
                 <div class="results-eyebrow">Technology Confidence Index &mdash; Executive Results Report</div>
                 <h2 id="resultsName">Your TCI Results</h2>
-                <div class="tci-score-circle">
-                    <div class="tci-score-number" id="resultsTciScore">—</div>
-                    <div class="tci-score-label">out of 30</div>
+                <div class="score-circle">
+                    <span class="big-number" id="resultsTciScore">—</span>
+                    <span class="score-sub">out of 30</span>
                 </div>
-                <div class="maturity-tier-badge" id="resultsMaturityBadge">—</div>
-                <p class="tier-description" id="resultsTierDescription">—</p>
+                <div class="tier-badge" id="resultsMaturityBadge">—</div>
+                <p class="tier-desc" id="resultsTierDescription">—</p>
             </div>
 
             <!-- Maturity Roadmap -->
-            <div class="maturity-roadmap">
+            <div class="results-card">
                 <h3>Technology Maturity Roadmap — Where Do You Stand?</h3>
                 <div class="roadmap-track">
                     <div class="roadmap-tier" id="tierEmerging">
-                        <span class="tier-icon">&#128308;</span>
-                        <span class="tier-name">Emerging</span>
-                        <span class="tier-range">0 – 12</span>
-                        <span class="tier-tag">Foundations Being Built</span>
+                        <span class="t-icon">&#128308;</span>
+                        <span class="t-name">Emerging</span>
+                        <span class="t-range">0 &ndash; 12</span>
+                        <span class="t-tag">Foundations Being Built</span>
                     </div>
                     <div class="roadmap-tier" id="tierScaling">
-                        <span class="tier-icon">&#128993;</span>
-                        <span class="tier-name">Scaling</span>
-                        <span class="tier-range">13 – 18</span>
-                        <span class="tier-tag">Capabilities Growing,<br>Still Siloed</span>
+                        <span class="t-icon">&#128993;</span>
+                        <span class="t-name">Scaling</span>
+                        <span class="t-range">13 &ndash; 18</span>
+                        <span class="t-tag">Capabilities Growing,<br>Still Siloed</span>
                     </div>
                     <div class="roadmap-tier" id="tierLeading">
-                        <span class="tier-icon">&#128309;</span>
-                        <span class="tier-name">Leading</span>
-                        <span class="tier-range">19 – 24</span>
-                        <span class="tier-tag">Technology<br>Strategically Aligned</span>
+                        <span class="t-icon">&#128309;</span>
+                        <span class="t-name">Leading</span>
+                        <span class="t-range">19 &ndash; 24</span>
+                        <span class="t-tag">Technology<br>Strategically Aligned</span>
                     </div>
                     <div class="roadmap-tier" id="tierTransforming">
-                        <span class="tier-icon">&#128994;</span>
-                        <span class="tier-name">Transforming</span>
-                        <span class="tier-range">25 – 30</span>
-                        <span class="tier-tag">Technology &amp; AI as<br>Competitive Differentiators</span>
+                        <span class="t-icon">&#128994;</span>
+                        <span class="t-name">Transforming</span>
+                        <span class="t-range">25 &ndash; 30</span>
+                        <span class="t-tag">Technology &amp; AI as<br>Competitive Differentiators</span>
                     </div>
                 </div>
             </div>
 
             <!-- Radar Chart -->
-            <div class="radar-section">
-                <h3>Visual Analysis — 6-Dimension Technology Confidence Profile</h3>
-                <div class="radar-chart-wrapper">
+            <div class="results-card" style="text-align:center;">
+                <h3 style="text-align:left;">Visual Analysis — 6-Dimension Technology Confidence Profile</h3>
+                <div class="radar-wrapper">
                     <canvas id="tciRadarChart"></canvas>
                 </div>
             </div>
 
             <!-- Dimension Breakdown -->
-            <div class="breakdown-section">
+            <div class="results-card">
                 <h3>Attribute Scores — 6-Dimension Breakdown</h3>
-                <div class="dimension-row header-row">
-                    <div>Dimension</div>
-                    <div>Score Profile</div>
-                    <div style="text-align:center;">Score</div>
-                    <div>Confidence Level</div>
-                </div>
-                <div id="dimensionBreakdown"><!-- JS populated --></div>
-                <div style="background:#083161;color:#fff;border-radius:6px;padding:18px 24px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;">
+                <table class="dim-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Score Profile</th>
+                            <th style="text-align:center;">Score</th>
+                            <th style="text-align:center;">Confidence Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dimensionBreakdown"></tbody>
+                </table>
+                <div class="dim-total-row">
                     <span>TOTAL TCI SCORE</span>
                     <span><span id="breakdownTotal">—</span> / 30 &nbsp;&mdash;&nbsp; <span id="breakdownTier">—</span></span>
                 </div>
             </div>
 
             <!-- Per-Dimension Recommendations -->
-            <div class="recommendations-section">
+            <div class="results-card">
                 <h3>Personalized Recommendations — By Dimension</h3>
-                <div id="dimensionRecommendations"><!-- JS populated --></div>
+                <div id="dimensionRecommendations"></div>
             </div>
 
-            <!-- Overall Recommendations -->
-            <div class="overall-recs">
+            <!-- Overall Next Steps -->
+            <div class="overall-recs-box">
                 <h3 id="overallRecsTitle">Recommended Next Steps</h3>
-                <div id="overallRecommendations"><!-- JS populated --></div>
+                <div id="overallRecommendations"></div>
             </div>
 
-            <div class="results-disclaimer">
-                <strong>About This Assessment:</strong> The TCI is an executive self-assessment tool designed to surface technology confidence gaps and prioritize action. Scores reflect the respondent's subjective confidence at the time of completion. Results are intended for strategic planning purposes and do not constitute a formal technology audit. For a comprehensive independent assessment, contact Fortium Partners.
+            <div class="disclaimer">
+                <strong>About This Assessment:</strong> The TCI is an executive self-assessment designed to surface technology confidence gaps and prioritize action. Scores reflect the respondent's subjective confidence at the time of completion and are intended for strategic planning purposes. They do not constitute a formal technology audit. For a comprehensive independent assessment, contact Fortium Partners.
             </div>
 
             <!-- CTA -->
             <div class="cta-section">
                 <h3>Ready to Advance Your Technology Maturity?</h3>
                 <p id="ctaMessage">Connect with a Fortium Partners advisor to build your personalized Technology Maturity Roadmap — including executive leadership, AI strategy, and security governance tailored to your organization.</p>
-                <a href="https://www.fortiumpartners.com/contact" class="cta-button" target="_blank">Schedule a Consultation</a>
-                <a href="https://www.fortiumpartners.com" class="cta-button secondary" target="_blank">Learn About Fortium</a>
+                <a href="https://www.fortiumpartners.com/contact" class="cta-btn" target="_blank">Schedule a Consultation</a>
+                <a href="https://www.fortiumpartners.com" class="cta-btn outline" target="_blank">Learn About Fortium</a>
             </div>
 
-        </div><!-- /tciResults -->
+        </div><!-- /tci-results -->
+    </main>
 
-        <div class="tci-footer">
-            &copy; 2026 Fortium Partners &nbsp;|&nbsp;
-            <a href="https://www.fortiumpartners.com" target="_blank">fortiumpartners.com</a>
-            &nbsp;|&nbsp; Technology Leadership-as-a-Service &nbsp;|&nbsp; (972) 827-8137
-        </div>
+    <!-- ===== PAGE FOOTER ===== -->
+    <footer class="page-footer">
+        &copy; 2026 Fortium Partners &nbsp;|&nbsp;
+        <a href="https://www.fortiumpartners.com" target="_blank">fortiumpartners.com</a>
+        &nbsp;|&nbsp; Technology Leadership-as-a-Service &nbsp;|&nbsp; (972) 827-8137
+    </footer>
 
-    </div><!-- /tci-content -->
-</div><!-- /tci-container -->
-</div><!-- /fortium-tci-app -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+    (function () {
+        'use strict';
 
+        /* --------------------------------------------------
+           DATA
+        -------------------------------------------------- */
+        var SCORES = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
 
-<script>
-(function() {
-    'use strict';
+        var DIMS = [
+            { q: 1, name: 'Reliability',                   short: 'Reliability' },
+            { q: 2, name: 'Resilience',                    short: 'Resilience' },
+            { q: 3, name: 'Efficiency / Effectiveness',    short: 'Efficiency' },
+            { q: 4, name: 'Technology Spend & ROI',        short: 'Spend & ROI' },
+            { q: 5, name: 'Security / Compliance',         short: 'Security' },
+            { q: 6, name: 'AI Strategy & Business Impact', short: 'AI Strategy' }
+        ];
 
-    // ============================================================
-    // DATA: Scores, recommendations, tier definitions
-    // ============================================================
-    var TCI_SCORES = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+        var CONF = [
+            { label: 'No Visibility',       cls: 'conf-0', color: '#c0392b' },
+            { label: 'Least Confident',     cls: 'conf-1', color: '#e74c3c' },
+            { label: 'Low Confidence',      cls: 'conf-2', color: '#e67e22' },
+            { label: 'Moderate Confidence', cls: 'conf-3', color: '#f39c12' },
+            { label: 'High Confidence',     cls: 'conf-4', color: '#2046b5' },
+            { label: 'Most Confident',      cls: 'conf-5', color: '#15d16c' }
+        ];
 
-    var TCI_DIMENSIONS = [
-        { q: 1, name: 'Reliability',                  short: 'Reliability' },
-        { q: 2, name: 'Resilience',                   short: 'Resilience' },
-        { q: 3, name: 'Efficiency / Effectiveness',   short: 'Efficiency' },
-        { q: 4, name: 'Technology Spend & ROI',       short: 'Spend & ROI' },
-        { q: 5, name: 'Security / Compliance',        short: 'Security' },
-        { q: 6, name: 'AI Strategy & Business Impact',short: 'AI Strategy' }
-    ];
+        var TIERS = [
+            { min: 0,  max: 12, id: 'tierEmerging',    name: 'EMERGING',    icon: '🔴', color: '#c0392b',
+              desc: 'Technology is fragmented, reactive, and lacks executive ownership. Significant gaps in reliability, security, and spend visibility require immediate leadership attention.' },
+            { min: 13, max: 18, id: 'tierScaling',     name: 'SCALING',     icon: '🟡', color: '#e67e22',
+              desc: 'Core systems function but lack integration, governance, and consistent measurement. AI may be in early pilots without enterprise strategy. Cross-functional alignment is the priority.' },
+            { min: 19, max: 24, id: 'tierLeading',     name: 'LEADING',     icon: '🔵', color: '#2046b5',
+              desc: 'Technology and business strategy are coordinated. ROI tracking, security governance, and AI alignment are in place. Focus on scaling AI and deepening governance to reach the next level.' },
+            { min: 25, max: 30, id: 'tierTransforming',name: 'TRANSFORMING', icon: '🟢', color: '#15d16c',
+              desc: 'Enterprise-wide AI strategy, proactive risk management, and disciplined investment drive measurable competitive advantage. Technology and AI are true business differentiators.' }
+        ];
 
-    var TCI_CONFIDENCE = [
-        { score: 0, label: "No Visibility",      cls: 'level-critical', color: '#c0392b', barColor: '#c0392b' },
-        { score: 1, label: "Least Confident",    cls: 'level-critical', color: '#e74c3c', barColor: '#e74c3c' },
-        { score: 2, label: "Low Confidence",     cls: 'level-low',      color: '#e67e22', barColor: '#e67e22' },
-        { score: 3, label: "Moderate Confidence",cls: 'level-moderate', color: '#f39c12', barColor: '#f39c12' },
-        { score: 4, label: "High Confidence",    cls: 'level-high',     color: '#2046b5', barColor: '#2046b5' },
-        { score: 5, label: "Most Confident",     cls: 'level-leading',  color: '#15d16c', barColor: '#15d16c' }
-    ];
+        var DIM_RECS = {
+            1: [
+                "No visibility into system reliability is itself a critical board-level risk. Engage a fractional CIO immediately to assess infrastructure, deploy 24/7 monitoring, and establish SLA governance before a preventable outage impacts operations.",
+                "Critical reliability gaps require immediate remediation. Infrastructure instability is creating direct business risk. Deploy monitoring systems, audit all vendor SLAs, and engage executive technology leadership to build a reliability roadmap within 90 days.",
+                "Significant reliability concerns persist. Prioritize proactive monitoring deployment, formalize incident response protocols, and conduct a vendor SLA performance review. A structured reliability framework will reduce costly unplanned downtime.",
+                "Technology is generally reliable but inconsistencies remain. Formalize SLA governance, implement predictive monitoring dashboards, and establish a monthly infrastructure health cadence to shift from reactive to proactive operations.",
+                "Strong reliability posture with strategic alignment. Continue investment in predictive monitoring and infrastructure automation. Begin piloting AI-driven operations management to sustain and extend this advantage.",
+                "Industry-leading reliability. Leverage this foundation as a competitive differentiator — use operational stability to accelerate digital transformation, M&A integration, and AI deployment with confidence."
+            ],
+            2: [
+                "No business continuity plan is an existential operational risk. A single unplanned outage without recovery procedures can paralyze operations for days or weeks. Engage immediately to define RTO/RPO targets and initiate disaster recovery planning.",
+                "Critical resilience gaps require urgent action. BCP and DR frameworks are either absent or untested. Immediate executive leadership is needed to define recovery objectives, assign ownership, and initiate tabletop exercises.",
+                "Significant continuity concerns. Core recovery plans may exist but lack testing and cross-functional coordination. Define formal RTO/RPO standards and schedule DR testing within 60 days.",
+                "Resilience frameworks are in place but inconsistently applied. Formalize your DR testing cadence, strengthen cross-functional incident response protocols, and expand redundancy in all mission-critical systems.",
+                "Strong resilience posture with defined recovery capabilities. Focus on automating failover processes, integrating AI into incident response, and stress-testing continuity plans against modern threat scenarios including ransomware.",
+                "Exceptional resilience capability. Use this operational strength to de-risk M&A activity, accelerate geographic expansion, and benchmark recovery capabilities against industry peers."
+            ],
+            3: [
+                "No visibility into technology-business alignment signals significant hidden technical debt and operational drag. Conduct an immediate technology portfolio assessment to identify misaligned systems, redundant applications, and critical bottlenecks.",
+                "Critical efficiency gaps are constraining business performance. Technology stack misalignment is creating measurable operational drag. Fractional CIO engagement is needed to rationalize systems and drive business-technology alignment.",
+                "Significant efficiency concerns persist. Core systems lack integration and digital workflows are underdeveloped. Prioritize integration architecture, data quality improvement, and elimination of redundant or shadow IT applications.",
+                "Systems are functional but not optimized. Focus on workflow digitization, change management enablement, and reducing technical debt. Formalize a technology roadmap tied directly to business objectives with clear success metrics.",
+                "Technology effectively supports business goals with strong alignment. Prioritize AI-augmented workflows and intelligent automation to drive next-level productivity gains and competitive differentiation.",
+                "Technology is a measurable performance multiplier. Continue strategic investment in innovation, automation, and AI enablement to sustain competitive advantage and drive operational excellence across all business functions."
+            ],
+            4: [
+                "No visibility into technology ROI is a board-level governance concern. Immediate spend audit, contract inventory, and investment framework are required. Without ROI visibility, technology investments carry significant misallocation risk.",
+                "Critical spend governance gaps expose the organization to waste and misallocation. Technology investments lack accountability and ROI measurement. Implement contract management, license auditing, and investment prioritization immediately.",
+                "Significant ROI visibility gaps exist. Deploy spend tracking tools, conduct a comprehensive vendor contract review, and define measurable ROI criteria for all technology investments before the next budget cycle.",
+                "Spend is managed but ROI tracking is inconsistent across the portfolio. Formalize technology business case reviews, establish a vendor benchmarking program, and create a technology investment scorecard reviewed quarterly.",
+                "Strong investment governance with consistent ROI measurement in place. Integrate predictive analytics to optimize technology portfolio returns and build scenario models to guide future investment prioritization.",
+                "Disciplined ROI management drives competitive investment decisions. Leverage this governance framework to guide AI investment strategy, ensuring every technology dollar delivers measurable, board-reportable business value."
+            ],
+            5: [
+                "No cybersecurity visibility is an existential business risk requiring immediate escalation. Engage a fractional CISO immediately for an emergency posture assessment, compliance gap analysis, and incident response planning.",
+                "Critical security gaps require urgent remediation. Initiate a NIST CSF or ISO 27001 baseline assessment immediately, deploy fundamental cybersecurity controls, and establish board-level security reporting within 30 days.",
+                "Significant security concerns create material business risk. Prioritize third-party risk management, incident response planning, and compliance framework gap analysis. These gaps are visible to customers, partners, and regulators.",
+                "Security frameworks are in place but inconsistently applied across the organization. Formalize governance, schedule annual penetration testing, and strengthen third-party vendor risk oversight to build a proactive security posture.",
+                "Strong security posture with appropriate board-level oversight. Focus on AI risk governance, supply chain security enhancements, and continuous compliance monitoring to maintain leadership as the threat landscape evolves.",
+                "Security is a true competitive differentiator and strategic asset. Leverage this posture to accelerate enterprise deals, de-risk M&A transactions, and demonstrate industry leadership in cybersecurity governance."
+            ],
+            6: [
+                "No defined AI strategy in today's competitive environment signals a significant and growing strategic risk. Engage executive AI advisory immediately to define governance, identify priority use cases, and assign executive AI ownership.",
+                "Critical AI strategy gap. Define your AI governance framework, identify 2–3 high-value use cases with measurable ROI targets, and appoint an executive AI sponsor before competitors widen the advantage further.",
+                "Significant AI maturity gap. Move beyond informal experimentation to structured AI pilots with clear ROI measurement, defined governance boundaries, and cross-functional stakeholder alignment and accountability.",
+                "AI pilots exist but lack an enterprise-wide strategy and governance framework. Define a multi-year AI roadmap aligned to business priorities, establish an AI governance council, and build board-level AI risk visibility.",
+                "AI is strategically aligned and beginning to deliver measurable business value. Accelerate enterprise-wide AI scaling, deepen AI governance frameworks, and benchmark use case ROI against industry leaders to sustain momentum.",
+                "AI is a true competitive differentiator. Continue strategic reinvention, invest in proprietary AI capabilities and data assets, and benchmark against global leaders to maintain your technology advantage."
+            ]
+        };
 
-    var TCI_TIERS = [
-        { min: 0,  max: 12, id: 'tierEmerging',    name: 'EMERGING',     icon: '🔴', color: '#c0392b',
-          desc: 'Technology is fragmented, reactive, and lacks executive ownership. Significant gaps in reliability, security, and spend visibility require immediate leadership attention.' },
-        { min: 13, max: 18, id: 'tierScaling',     name: 'SCALING',      icon: '🟡', color: '#e67e22',
-          desc: 'Core systems function but lack integration, governance, and consistent measurement. AI may be in early pilots without enterprise strategy. Cross-functional alignment is the priority.' },
-        { min: 19, max: 24, id: 'tierLeading',     name: 'LEADING',      icon: '🔵', color: '#2046b5',
-          desc: 'Technology and business strategy are coordinated. ROI tracking, security governance, and AI alignment are in place. Focus on scaling AI and deepening governance to reach the next level.' },
-        { min: 25, max: 30, id: 'tierTransforming',name: 'TRANSFORMING',  icon: '🟢', color: '#15d16c',
-          desc: 'Enterprise-wide AI strategy, proactive risk management, and disciplined investment drive measurable competitive advantage. Technology and AI are true business differentiators.' }
-    ];
+        var OVERALL_RECS = {
+            emerging: [
+                { title: "Engage Executive Technology Leadership Immediately", detail: "Commission a fractional CIO and/or CISO engagement to assess current state, prioritize critical gaps, and build an executive technology roadmap within 90 days." },
+                { title: "Conduct an Emergency Infrastructure & Security Audit", detail: "Identify the highest-risk gaps in reliability, resilience, and security. Develop a prioritized remediation plan with clear accountability and timelines." },
+                { title: "Establish Board-Level Technology Reporting", detail: "Create visibility into reliability, security posture, and technology spend at the board level. Technology risk must be a standing agenda item." },
+                { title: "Build Foundational Technology Governance", detail: "Implement IT governance frameworks, vendor management protocols, incident response procedures, and a basic technology investment review process." },
+                { title: "Define Your 90-Day Technology Stabilization Plan", detail: "Prioritize the 3 highest-risk dimensions from your TCI results and assign executive ownership with measurable milestones and a defined escalation path." }
+            ],
+            scaling: [
+                { title: "Formalize Technology Governance and Cross-Functional Alignment", detail: "Establish an IT steering committee, a formal technology roadmap process, and cross-functional technology ownership to break down organizational silos." },
+                { title: "Consolidate and Integrate Siloed Systems", detail: "Reduce technical debt, improve data quality, and rationalize your technology portfolio to enable operational efficiency and AI-readiness." },
+                { title: "Define and Test Business Continuity & Disaster Recovery", detail: "Ensure all critical systems have documented RTO/RPO targets and conduct tabletop exercises and DR tests across the organization annually." },
+                { title: "Launch Your AI Strategy Initiative", detail: "Identify 2–3 strategic AI use cases with measurable ROI, assign executive AI ownership, and build an AI governance framework before scaling pilots." },
+                { title: "Strengthen Security Posture with a Compliance Framework", detail: "Adopt a formal compliance framework (NIST CSF, ISO 27001, or SOC 2), implement third-party risk management, and ensure board-level security reporting." }
+            ],
+            leading: [
+                { title: "Accelerate AI Scaling Across Business Functions", detail: "Move from strategic AI alignment to enterprise-wide AI deployment. Establish measurable ROI benchmarks for each use case and build AI-native workflows." },
+                { title: "Deepen Security Governance and AI Risk Controls", detail: "As AI capabilities expand, proactively address AI-specific risks including bias, data privacy, and model governance alongside evolving cyber threats." },
+                { title: "Advance Technology Lifecycle Management and Modernization", detail: "Implement a disciplined technology lifecycle management program to prevent technical debt accumulation and maintain infrastructure currency as you scale." },
+                { title: "Build AI-Driven Operational Competitive Advantages", detail: "Leverage your strong foundation to drive automation-led productivity gains, predictive analytics, and intelligent customer experiences competitors cannot easily replicate." },
+                { title: "Strengthen Cross-Functional AI Governance and Executive Ownership", detail: "Ensure AI strategy is owned at the C-suite level, reviewed at the board level, and governed by a cross-functional AI council with defined accountability." }
+            ],
+            transforming: [
+                { title: "Sustain Technology Leadership Through Continuous Reinvention", detail: "Technology leadership is not a destination. Invest in continuous reinvention, emerging technology evaluation, and strategic AI capability development to maintain your lead." },
+                { title: "Benchmark Against Global Industry Leaders", detail: "Conduct periodic independent technology capability assessments to identify blind spots, validate your maturity, and identify next-generation opportunities before competitors." },
+                { title: "Leverage Technology Leadership for M&A Value Creation", detail: "Your technology maturity is a strategic asset in M&A contexts. Use it to accelerate target integration, drive synergy capture, and demonstrate technology premium to buyers." },
+                { title: "Build Future-Ready AI Governance", detail: "Invest in governance frameworks that anticipate regulatory evolution, emerging AI risks, and the next generation of AI capabilities including agentic systems and autonomous operations." },
+                { title: "Invest in Next-Generation Technology Capabilities", detail: "Explore AI-native architecture, autonomous operations, real-time intelligence platforms, and data advantage strategies to extend your technology leadership." }
+            ]
+        };
 
-    var TCI_DIM_RECOMMENDATIONS = {
-        1: [ // Reliability
-            "No visibility into system reliability is itself a critical board-level risk. Engage a fractional CIO immediately to assess infrastructure, deploy 24/7 monitoring, and establish SLA governance before a preventable outage impacts operations.",
-            "Critical reliability gaps require immediate remediation. Infrastructure instability is creating direct business risk. Deploy monitoring systems, audit all vendor SLAs, and engage executive technology leadership to build a reliability roadmap within 90 days.",
-            "Significant reliability concerns persist. Prioritize proactive monitoring deployment, formalize incident response protocols, and conduct a vendor SLA performance review. A structured reliability framework will reduce costly unplanned downtime.",
-            "Technology is generally reliable but inconsistencies remain. Formalize SLA governance, implement predictive monitoring dashboards, and establish a monthly infrastructure health cadence to shift from reactive to proactive operations.",
-            "Strong reliability posture with strategic alignment. Continue investment in predictive monitoring and infrastructure automation. Begin piloting AI-driven operations management to sustain and extend this advantage.",
-            "Industry-leading reliability. Leverage this foundation as a competitive differentiator — use operational stability to accelerate digital transformation, M&A integration, and AI deployment with confidence."
-        ],
-        2: [ // Resilience
-            "No business continuity plan is an existential operational risk. A single unplanned outage without recovery procedures can paralyze operations for days or weeks. Engage immediately to define RTO/RPO targets and initiate disaster recovery planning.",
-            "Critical resilience gaps require urgent action. BCP and DR frameworks are either absent or untested. Immediate executive leadership is needed to define recovery objectives, assign ownership, and initiate tabletop exercises.",
-            "Significant continuity concerns. Core recovery plans may exist but lack testing and cross-functional coordination. Define formal RTO/RPO standards and schedule DR testing within 60 days.",
-            "Resilience frameworks are in place but inconsistently applied. Formalize your DR testing cadence, strengthen cross-functional incident response protocols, and expand redundancy in all mission-critical systems.",
-            "Strong resilience posture with defined recovery capabilities. Focus on automating failover processes, integrating AI into incident response, and stress-testing continuity plans against modern threat scenarios including ransomware.",
-            "Exceptional resilience capability. Use this operational strength to de-risk M&A activity, accelerate geographic expansion, and benchmark recovery capabilities against industry peers to identify remaining optimization opportunities."
-        ],
-        3: [ // Efficiency
-            "No visibility into technology-business alignment signals significant hidden technical debt and operational drag. Conduct an immediate technology portfolio assessment to identify misaligned systems, redundant applications, and critical bottlenecks.",
-            "Critical efficiency gaps are constraining business performance. Technology stack misalignment is creating measurable operational drag. Fractional CIO engagement is needed to rationalize systems and drive business-technology alignment.",
-            "Significant efficiency concerns persist. Core systems lack integration and digital workflows are underdeveloped. Prioritize integration architecture, data quality improvement, and elimination of redundant or shadow IT applications.",
-            "Systems are functional but not optimized. Focus on workflow digitization, change management enablement, and reducing technical debt. Formalize a technology roadmap tied directly to business objectives with clear success metrics.",
-            "Technology effectively supports business goals with strong alignment. Prioritize AI-augmented workflows and intelligent automation to drive next-level productivity gains and competitive differentiation.",
-            "Technology is a measurable performance multiplier. Continue strategic investment in innovation, automation, and AI enablement to sustain competitive advantage and drive operational excellence across all business functions."
-        ],
-        4: [ // Spend & ROI
-            "No visibility into technology ROI is a board-level governance concern. Immediate spend audit, contract inventory, and investment framework are required. Without ROI visibility, technology investments carry significant misallocation risk.",
-            "Critical spend governance gaps expose the organization to waste and misallocation. Technology investments lack accountability and ROI measurement. Implement contract management, license auditing, and investment prioritization immediately.",
-            "Significant ROI visibility gaps exist. Deploy spend tracking tools, conduct a comprehensive vendor contract review, and define measurable ROI criteria for all technology investments before the next budget cycle.",
-            "Spend is managed but ROI tracking is inconsistent across the portfolio. Formalize technology business case reviews, establish a vendor benchmarking program, and create a technology investment scorecard reviewed quarterly.",
-            "Strong investment governance with consistent ROI measurement in place. Integrate predictive analytics to optimize technology portfolio returns and build scenario models to guide future investment prioritization.",
-            "Disciplined ROI management drives competitive investment decisions. Leverage this governance framework to guide AI investment strategy, ensuring every technology dollar delivers measurable, board-reportable business value."
-        ],
-        5: [ // Security
-            "No cybersecurity visibility is an existential business risk requiring immediate escalation. Engage a fractional CISO immediately for an emergency posture assessment, compliance gap analysis, and incident response planning.",
-            "Critical security gaps require urgent remediation. Initiate a NIST CSF or ISO 27001 baseline assessment immediately, deploy fundamental cybersecurity controls, and establish board-level security reporting within 30 days.",
-            "Significant security concerns create material business risk. Prioritize third-party risk management, incident response planning, and compliance framework gap analysis. These gaps are visible to customers, partners, and regulators.",
-            "Security frameworks are in place but inconsistently applied across the organization. Formalize governance, schedule annual penetration testing, and strengthen third-party vendor risk oversight to build a proactive security posture.",
-            "Strong security posture with appropriate board-level oversight. Focus on AI risk governance, supply chain security enhancements, and continuous compliance monitoring to maintain leadership as the threat landscape evolves.",
-            "Security is a true competitive differentiator and strategic asset. Leverage this posture to accelerate enterprise deals, de-risk M&A transactions, and demonstrate industry leadership in cybersecurity governance to customers and boards."
-        ],
-        6: [ // AI
-            "No defined AI strategy in today's competitive environment signals a significant and growing strategic risk. Engage executive AI advisory immediately to define governance, identify priority use cases, and assign executive AI ownership.",
-            "Critical AI strategy gap. Define your AI governance framework, identify 2–3 high-value use cases with measurable ROI targets, and appoint an executive AI sponsor before competitors widen the advantage further.",
-            "Significant AI maturity gap. Move beyond informal experimentation to structured AI pilots with clear ROI measurement, defined governance boundaries, and cross-functional stakeholder alignment and accountability.",
-            "AI pilots exist but lack an enterprise-wide strategy and governance framework. Define a multi-year AI roadmap aligned to business priorities, establish an AI governance council, and build board-level AI risk visibility.",
-            "AI is strategically aligned and beginning to deliver measurable business value. Accelerate enterprise-wide AI scaling, deepen AI governance frameworks, and benchmark use case ROI against industry leaders to sustain momentum.",
-            "AI is a true competitive differentiator. Continue strategic reinvention, invest in proprietary AI capabilities and data assets, and benchmark against global leaders to maintain your technology advantage and protect your position."
-        ]
-    };
+        var radarChart = null;
 
-    var TCI_OVERALL_RECS = {
-        emerging: [
-            { title: "Engage Executive Technology Leadership Immediately",
-              detail: "Commission a fractional CIO and/or CISO engagement to assess current technology state, prioritize critical gaps, and build an executive technology roadmap within 90 days." },
-            { title: "Conduct an Emergency Infrastructure & Security Audit",
-              detail: "Identify the highest-risk gaps in reliability, resilience, and security. Develop a prioritized remediation plan with clear accountability and timelines." },
-            { title: "Establish Board-Level Technology Reporting",
-              detail: "Create visibility into reliability, security posture, and technology spend at the board level. Technology risk must be a standing agenda item." },
-            { title: "Build Foundational Technology Governance",
-              detail: "Implement IT governance frameworks, vendor management protocols, incident response procedures, and a basic technology investment review process." },
-            { title: "Define Your 90-Day Technology Stabilization Plan",
-              detail: "Prioritize the 3 highest-risk dimensions from your TCI results and assign executive ownership with measurable milestones and a defined escalation path." }
-        ],
-        scaling: [
-            { title: "Formalize Technology Governance and Cross-Functional Alignment",
-              detail: "Establish an IT steering committee, a formal technology roadmap process, and cross-functional technology ownership to break down organizational silos." },
-            { title: "Consolidate and Integrate Siloed Systems",
-              detail: "Reduce technical debt, improve data quality, and rationalize your technology portfolio to enable operational efficiency and AI-readiness." },
-            { title: "Define and Test Business Continuity & Disaster Recovery",
-              detail: "Ensure all critical systems have documented RTO/RPO targets and conduct tabletop exercises and DR tests across the organization annually." },
-            { title: "Launch Your AI Strategy Initiative",
-              detail: "Identify 2–3 strategic AI use cases with measurable ROI, assign executive AI ownership, and build an AI governance framework before scaling pilots." },
-            { title: "Strengthen Security Posture with a Compliance Framework",
-              detail: "Adopt a formal compliance framework (NIST CSF, ISO 27001, or SOC 2), implement third-party risk management, and ensure board-level security reporting." }
-        ],
-        leading: [
-            { title: "Accelerate AI Scaling Across Business Functions",
-              detail: "Move from strategic AI alignment to enterprise-wide AI deployment. Establish measurable ROI benchmarks for each use case and build AI-native workflows." },
-            { title: "Deepen Security Governance and AI Risk Controls",
-              detail: "As AI capabilities expand, proactively address AI-specific risks including bias, data privacy, and model governance alongside evolving cyber threats." },
-            { title: "Advance Technology Lifecycle Management and Modernization",
-              detail: "Implement a disciplined technology lifecycle management program to prevent technical debt accumulation and maintain infrastructure currency as you scale." },
-            { title: "Build AI-Driven Operational Competitive Advantages",
-              detail: "Leverage your strong foundation to drive automation-led productivity gains, predictive analytics, and intelligent customer experiences that competitors cannot easily replicate." },
-            { title: "Strengthen Cross-Functional AI Governance and Executive Ownership",
-              detail: "Ensure AI strategy is owned at the C-suite level, reviewed at the board level, and governed by a cross-functional AI council with defined accountability." }
-        ],
-        transforming: [
-            { title: "Sustain Technology Leadership Through Continuous Reinvention",
-              detail: "Technology leadership is not a destination. Invest in continuous reinvention, emerging technology evaluation, and strategic AI capability development to maintain your lead." },
-            { title: "Benchmark Against Global Industry Leaders",
-              detail: "Conduct periodic independent technology capability assessments to identify blind spots, validate your maturity, and identify next-generation opportunities before competitors." },
-            { title: "Leverage Technology Leadership for M&A Value Creation",
-              detail: "Your technology maturity is a strategic asset in M&A contexts. Use it to accelerate target integration, drive synergy capture, and demonstrate technology premium to buyers." },
-            { title: "Build Future-Ready AI Governance",
-              detail: "Invest in governance frameworks that anticipate regulatory evolution, emerging AI risks, and the next generation of AI capabilities including agentic systems and autonomous operations." },
-            { title: "Invest in Next-Generation Technology Capabilities",
-              detail: "Explore AI-native architecture, autonomous operations, real-time intelligence platforms, and data advantage strategies to extend your technology leadership in the next cycle." }
-        ]
-    };
+        /* --------------------------------------------------
+           SCORE BUTTON INTERACTIONS
+        -------------------------------------------------- */
+        document.querySelectorAll('.score-selector').forEach(function (sel) {
+            sel.querySelectorAll('.score-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var q = parseInt(sel.getAttribute('data-q'));
+                    var s = parseInt(btn.getAttribute('data-score'));
 
-    var radarChart = null;
+                    sel.querySelectorAll('.score-btn').forEach(function (b) {
+                        b.className = 'score-btn';
+                    });
+                    btn.classList.add('sel-' + s);
 
-    // ============================================================
-    // SCORE BUTTON INTERACTIONS
-    // ============================================================
-    document.querySelectorAll('#fortium-tci-app .score-selector').forEach(function(selector) {
-        selector.querySelectorAll('.score-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                var q = parseInt(selector.getAttribute('data-q'));
-                var score = parseInt(btn.getAttribute('data-score'));
+                    SCORES[q] = s;
 
-                // Clear all selected states in this selector
-                selector.querySelectorAll('.score-btn').forEach(function(b) {
-                    b.className = 'score-btn';
+                    var card = document.getElementById('qCard' + q);
+                    card.classList.add('answered');
+                    card.classList.remove('card-error');
+                    document.getElementById('q' + q + 'Error').style.display = 'none';
+
+                    updateLiveScore();
                 });
-
-                // Apply selected state with score-specific color
-                btn.classList.add('selected', 'selected-' + score);
-
-                // Store score
-                TCI_SCORES[q] = score;
-
-                // Mark card as answered
-                var card = document.getElementById('qCard' + q);
-                card.classList.add('answered');
-                card.classList.remove('error');
-                document.getElementById('q' + q + 'Error').style.display = 'none';
-
-                // Update live score
-                updateLiveScore();
             });
         });
-    });
 
-    function updateLiveScore() {
-        var total = 0;
-        var answered = 0;
-        for (var q = 1; q <= 6; q++) {
-            if (TCI_SCORES[q] !== null) {
-                total += TCI_SCORES[q];
-                answered++;
+        function getTier(total) {
+            for (var i = 0; i < TIERS.length; i++) {
+                if (total >= TIERS[i].min && total <= TIERS[i].max) return TIERS[i];
             }
+            return TIERS[0];
         }
 
-        document.getElementById('liveScoreNum').textContent = total;
-        var pct = (total / 30) * 100;
-        document.getElementById('liveProgressFill').style.width = pct + '%';
-
-        var tier = getTier(total);
-        var badge = document.getElementById('liveTierBadge');
-
-        if (answered === 0) {
-            badge.textContent = 'Answer the questions above';
-            badge.style.background = '#e0e0e0';
-            badge.style.color = '#555';
-        } else {
-            badge.textContent = tier.icon + '  ' + tier.name + ' Tier';
-            badge.style.background = tier.color;
-            badge.style.color = '#ffffff';
-        }
-    }
-
-    function getTier(score) {
-        for (var i = 0; i < TCI_TIERS.length; i++) {
-            if (score >= TCI_TIERS[i].min && score <= TCI_TIERS[i].max) {
-                return TCI_TIERS[i];
+        function updateLiveScore() {
+            var total = 0, answered = 0;
+            for (var q = 1; q <= 6; q++) {
+                if (SCORES[q] !== null) { total += SCORES[q]; answered++; }
             }
-        }
-        return TCI_TIERS[0];
-    }
+            document.getElementById('liveScoreNum').textContent = total;
+            document.getElementById('liveProgressFill').style.width = ((total / 30) * 100) + '%';
 
-    // ============================================================
-    // FORM SUBMISSION & VALIDATION
-    // ============================================================
-    document.getElementById('tciForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        var valid = true;
-
-        // Validate contact fields
-        var requiredFields = ['tciFirstName', 'tciLastName', 'tciEmail', 'tciCompany', 'tciTitle', 'tciIndustry', 'tciRevenue', 'tciEmployees'];
-        requiredFields.forEach(function(id) {
-            var el = document.getElementById(id);
-            if (!el.value.trim()) {
-                el.style.borderColor = '#e74c3c';
-                valid = false;
+            var badge = document.getElementById('liveTierBadge');
+            if (answered === 0) {
+                badge.textContent = 'Answer the questions above';
+                badge.style.background = '#e0e0e0';
+                badge.style.color = '#555';
             } else {
-                el.style.borderColor = '';
-            }
-        });
-
-        // Validate all 6 questions answered
-        for (var q = 1; q <= 6; q++) {
-            if (TCI_SCORES[q] === null) {
-                document.getElementById('qCard' + q).classList.add('error');
-                document.getElementById('q' + q + 'Error').style.display = 'block';
-                valid = false;
+                var tier = getTier(total);
+                badge.textContent = tier.icon + '  ' + tier.name + ' Tier';
+                badge.style.background = tier.color;
+                badge.style.color = '#ffffff';
             }
         }
 
-        if (!valid) {
-            // Scroll to first error
-            var firstError = document.querySelector('#fortium-tci-app .error, #fortium-tci-app input[style*="e74c3c"]');
-            if (firstError) {
-                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        /* --------------------------------------------------
+           FORM SUBMISSION
+        -------------------------------------------------- */
+        document.getElementById('tciForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var valid = true;
+
+            ['tciFirstName','tciLastName','tciEmail','tciCompany','tciTitle','tciIndustry','tciRevenue','tciEmployees'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el.value.trim()) { el.classList.add('field-error'); valid = false; }
+                else { el.classList.remove('field-error'); }
+            });
+
+            for (var q = 1; q <= 6; q++) {
+                if (SCORES[q] === null) {
+                    document.getElementById('qCard' + q).classList.add('card-error');
+                    document.getElementById('q' + q + 'Error').style.display = 'block';
+                    valid = false;
+                }
             }
-            return;
-        }
 
-        // Open modal
-        document.getElementById('tciModal').classList.add('active');
-    });
-
-    // ============================================================
-    // MODAL
-    // ============================================================
-    window.tciCloseModal = function() {
-        document.getElementById('tciModal').classList.remove('active');
-    };
-
-    // Close modal on overlay click
-    document.getElementById('tciModal').addEventListener('click', function(e) {
-        if (e.target === this) tciCloseModal();
-    });
-
-    // ============================================================
-    // SHOW RESULTS
-    // ============================================================
-    window.tciShowResults = function() {
-        var total = 0;
-        for (var q = 1; q <= 6; q++) {
-            total += (TCI_SCORES[q] || 0);
-        }
-
-        var tier = getTier(total);
-        var firstName = document.getElementById('tciFirstName').value.trim();
-        var company = document.getElementById('tciCompany').value.trim();
-
-        // Header
-        document.getElementById('resultsName').textContent =
-            firstName + (company ? ' \u2014 ' + company : '') + ' \u2014 TCI Results';
-        document.getElementById('resultsTciScore').textContent = total;
-        document.getElementById('resultsMaturityBadge').textContent = tier.icon + '  ' + tier.name;
-        document.getElementById('resultsTierDescription').textContent = tier.desc;
-
-        // Roadmap — highlight current tier
-        TCI_TIERS.forEach(function(t) {
-            var el = document.getElementById(t.id);
-            el.classList.remove('current-tier');
-            // Remove any existing "you are here" label
-            var existing = el.querySelector('.you-are-here');
-            if (existing) existing.remove();
-
-            if (t.id === tier.id) {
-                el.classList.add('current-tier');
-                var label = document.createElement('span');
-                label.className = 'you-are-here';
-                label.textContent = '◄ You Are Here';
-                el.appendChild(label);
+            if (!valid) {
+                var first = document.querySelector('.card-error, .field-error');
+                if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
             }
+
+            document.getElementById('tciModal').classList.add('active');
         });
 
-        // Dimension Breakdown
-        var breakdownHTML = '';
-        TCI_DIMENSIONS.forEach(function(dim) {
-            var score = TCI_SCORES[dim.q] || 0;
-            var conf = TCI_CONFIDENCE[score];
-            var pct = (score / 5) * 100;
-            breakdownHTML += '<div class="dimension-row">' +
-                '<div class="dim-name">' + dim.name + '</div>' +
-                '<div class="dim-bar-track"><div class="dim-bar-fill" style="width:' + pct + '%;background:' + conf.barColor + ';"></div></div>' +
-                '<div class="dim-score">' + score + ' / 5</div>' +
-                '<div><span class="dim-level-badge ' + conf.cls + '">' + conf.label + '</span></div>' +
-                '</div>';
-        });
-        document.getElementById('dimensionBreakdown').innerHTML = breakdownHTML;
-        document.getElementById('breakdownTotal').textContent = total;
-        document.getElementById('breakdownTier').textContent = tier.icon + ' ' + tier.name;
-
-        // Per-dimension recommendations
-        var recHTML = '';
-        // Sort: lowest scores first (prioritize critical gaps)
-        var sortedDims = TCI_DIMENSIONS.slice().sort(function(a, b) {
-            return (TCI_SCORES[a.q] || 0) - (TCI_SCORES[b.q] || 0);
-        });
-
-        sortedDims.forEach(function(dim) {
-            var score = TCI_SCORES[dim.q] || 0;
-            var conf = TCI_CONFIDENCE[score];
-            var recText = TCI_DIM_RECOMMENDATIONS[dim.q][score];
-
-            var priorityCls = '';
-            if (score <= 1)      priorityCls = 'priority-critical';
-            else if (score === 2) priorityCls = 'priority-low';
-            else if (score === 3) priorityCls = 'priority-moderate';
-            else if (score === 4) priorityCls = 'priority-high';
-            else                  priorityCls = 'priority-leading';
-
-            recHTML += '<div class="rec-card ' + priorityCls + '">' +
-                '<div class="rec-card-header">' +
-                '<span class="dim-level-badge ' + conf.cls + '">' + conf.label + '</span>' +
-                '<span class="rec-dimension">' + dim.name + '</span>' +
-                '</div>' +
-                '<div class="rec-text">' + recText + '</div>' +
-                '</div>';
-        });
-        document.getElementById('dimensionRecommendations').innerHTML = recHTML;
-
-        // Overall recommendations
-        var tierKey = tier.name.toLowerCase();
-        var overallRecs = TCI_OVERALL_RECS[tierKey] || TCI_OVERALL_RECS.emerging;
-        document.getElementById('overallRecsTitle').textContent =
-            'Recommended Next Steps for ' + tier.icon + ' ' + tier.name + ' Organizations';
-
-        var overallHTML = '';
-        overallRecs.forEach(function(rec, idx) {
-            overallHTML += '<div class="overall-rec-item">' +
-                '<div class="rec-number">' + (idx + 1) + '</div>' +
-                '<div class="rec-content"><strong>' + rec.title + '</strong><span>' + rec.detail + '</span></div>' +
-                '</div>';
-        });
-        document.getElementById('overallRecommendations').innerHTML = overallHTML;
-
-        // CTA message
-        var ctaMessages = {
-            emerging: "Your TCI reveals critical technology gaps that create immediate business risk. Fortium Partners' fractional CIO and CISO advisors can deploy within weeks — not quarters — to stabilize operations and build your technology roadmap.",
-            scaling: "Your TCI shows a solid foundation with clear opportunities for strategic growth. A Fortium Partners advisor can help you break through siloed capabilities, formalize AI strategy, and build the governance needed to reach the Leading tier.",
-            leading: "You've built strong technology foundations. A Fortium Partners advisor can help you accelerate AI scaling, deepen governance, and close the remaining gaps to reach Transforming-tier performance.",
-            transforming: "You're operating at the top tier of technology maturity. Fortium Partners can provide independent benchmarking, board-level advisory, and next-generation AI strategy to sustain your competitive advantage."
+        /* --------------------------------------------------
+           MODAL
+        -------------------------------------------------- */
+        window.tciCloseModal = function () {
+            document.getElementById('tciModal').classList.remove('active');
         };
-        document.getElementById('ctaMessage').textContent = ctaMessages[tierKey] || ctaMessages.emerging;
 
-        // Render radar chart
-        renderRadarChart(total);
+        document.getElementById('tciModal').addEventListener('click', function (e) {
+            if (e.target === this) tciCloseModal();
+        });
 
-        // Show results
-        var resultsEl = document.getElementById('tciResults');
-        resultsEl.style.display = 'block';
-        setTimeout(function() {
-            resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-    };
+        /* --------------------------------------------------
+           SHOW RESULTS
+        -------------------------------------------------- */
+        window.tciShowResults = function () {
+            var total = 0;
+            for (var q = 1; q <= 6; q++) total += (SCORES[q] || 0);
 
-    // ============================================================
-    // RADAR CHART
-    // ============================================================
-    function renderRadarChart(total) {
-        var ctx = document.getElementById('tciRadarChart');
-        if (!ctx) return;
+            var tier = getTier(total);
+            var firstName = document.getElementById('tciFirstName').value.trim();
+            var company   = document.getElementById('tciCompany').value.trim();
 
-        if (radarChart) {
-            radarChart.destroy();
-        }
+            /* Header */
+            document.getElementById('resultsName').textContent =
+                firstName + (company ? ' \u2014 ' + company : '') + ' \u2014 TCI Results';
+            document.getElementById('resultsTciScore').textContent = total;
+            document.getElementById('resultsMaturityBadge').textContent = tier.icon + '  ' + tier.name;
+            document.getElementById('resultsTierDescription').textContent = tier.desc;
 
-        var labels = TCI_DIMENSIONS.map(function(d) { return d.short; });
-        var scores = TCI_DIMENSIONS.map(function(d) { return TCI_SCORES[d.q] || 0; });
+            /* Roadmap */
+            TIERS.forEach(function (t) {
+                var el = document.getElementById(t.id);
+                el.classList.remove('current');
+                var existing = el.querySelector('.you-are-here');
+                if (existing) existing.remove();
+                if (t.id === tier.id) {
+                    el.classList.add('current');
+                    var lbl = document.createElement('span');
+                    lbl.className = 'you-are-here';
+                    lbl.textContent = '◄ You Are Here';
+                    el.appendChild(lbl);
+                }
+            });
 
-        radarChart = new Chart(ctx, {
-            type: 'radar',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Your TCI Score',
-                        data: scores,
-                        backgroundColor: 'rgba(32, 70, 181, 0.18)',
-                        borderColor: '#2046b5',
-                        borderWidth: 2.5,
-                        pointBackgroundColor: '#2046b5',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 6,
-                        pointHoverRadius: 8
-                    },
-                    {
-                        label: 'Target (Leading)',
-                        data: [4, 4, 4, 4, 4, 4],
-                        backgroundColor: 'rgba(21, 209, 108, 0.08)',
-                        borderColor: 'rgba(21, 209, 108, 0.5)',
-                        borderWidth: 1.5,
-                        borderDash: [5, 5],
-                        pointBackgroundColor: 'rgba(21, 209, 108, 0.5)',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 1,
-                        pointRadius: 4
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            font: { family: "'Noto Sans', sans-serif", size: 12 },
-                            color: '#333',
-                            padding: 20
+            /* Dimension table */
+            var tbody = '';
+            DIMS.forEach(function (dim) {
+                var s = SCORES[dim.q] || 0;
+                var c = CONF[s];
+                tbody += '<tr>' +
+                    '<td class="dim-name">' + dim.name + '</td>' +
+                    '<td><div class="bar-track"><div class="bar-fill" style="width:' + (s / 5 * 100) + '%;background:' + c.color + ';"></div></div></td>' +
+                    '<td class="dim-score-cell">' + s + ' / 5</td>' +
+                    '<td style="text-align:center;"><span class="conf-badge ' + c.cls + '">' + c.label + '</span></td>' +
+                    '</tr>';
+            });
+            document.getElementById('dimensionBreakdown').innerHTML = tbody;
+            document.getElementById('breakdownTotal').textContent = total;
+            document.getElementById('breakdownTier').textContent = tier.icon + ' ' + tier.name;
+
+            /* Per-dimension recs (sorted lowest first) */
+            var sorted = DIMS.slice().sort(function (a, b) { return (SCORES[a.q] || 0) - (SCORES[b.q] || 0); });
+            var recHTML = '';
+            sorted.forEach(function (dim) {
+                var s = SCORES[dim.q] || 0;
+                var c = CONF[s];
+                var pCls = s <= 1 ? 'p-critical' : s === 2 ? 'p-low' : s === 3 ? 'p-moderate' : s === 4 ? 'p-high' : 'p-leading';
+                recHTML += '<div class="rec-card ' + pCls + '">' +
+                    '<div class="rec-header"><span class="conf-badge ' + c.cls + '">' + c.label + '</span>' +
+                    '<span class="rec-dim-name">' + dim.name + '</span></div>' +
+                    '<div class="rec-text">' + DIM_RECS[dim.q][s] + '</div>' +
+                    '</div>';
+            });
+            document.getElementById('dimensionRecommendations').innerHTML = recHTML;
+
+            /* Overall recs */
+            var tierKey = tier.name.toLowerCase();
+            var recs = OVERALL_RECS[tierKey] || OVERALL_RECS.emerging;
+            document.getElementById('overallRecsTitle').textContent =
+                'Recommended Next Steps for ' + tier.icon + ' ' + tier.name + ' Organizations';
+            var overallHTML = '';
+            recs.forEach(function (r, i) {
+                overallHTML += '<div class="overall-rec-item">' +
+                    '<div class="rec-num">' + (i + 1) + '</div>' +
+                    '<div class="rec-body"><strong>' + r.title + '</strong><span>' + r.detail + '</span></div>' +
+                    '</div>';
+            });
+            document.getElementById('overallRecommendations').innerHTML = overallHTML;
+
+            /* CTA */
+            var ctaMsgs = {
+                emerging:     "Your TCI reveals critical technology gaps that create immediate business risk. Fortium Partners' fractional CIO and CISO advisors can deploy within weeks — not quarters — to stabilize operations and build your technology roadmap.",
+                scaling:      "Your TCI shows a solid foundation with clear opportunities for strategic growth. A Fortium Partners advisor can help you break through siloed capabilities, formalize AI strategy, and build the governance needed to reach the Leading tier.",
+                leading:      "You've built strong technology foundations. A Fortium Partners advisor can help you accelerate AI scaling, deepen governance, and close the remaining gaps to reach Transforming-tier performance.",
+                transforming: "You're operating at the top tier of technology maturity. Fortium Partners can provide independent benchmarking, board-level advisory, and next-generation AI strategy to sustain your competitive advantage."
+            };
+            document.getElementById('ctaMessage').textContent = ctaMsgs[tierKey] || ctaMsgs.emerging;
+
+            /* Radar chart */
+            renderRadar(total);
+
+            /* Show results */
+            var resultsEl = document.getElementById('tciResults');
+            resultsEl.style.display = 'block';
+            setTimeout(function () { resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+        };
+
+        /* --------------------------------------------------
+           RADAR CHART
+        -------------------------------------------------- */
+        function renderRadar() {
+            var ctx = document.getElementById('tciRadarChart');
+            if (!ctx) return;
+            if (radarChart) radarChart.destroy();
+
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: DIMS.map(function (d) { return d.short; }),
+                    datasets: [
+                        {
+                            label: 'Your TCI Score',
+                            data: DIMS.map(function (d) { return SCORES[d.q] || 0; }),
+                            backgroundColor: 'rgba(32,70,181,0.16)',
+                            borderColor: '#2046b5',
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#2046b5',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        },
+                        {
+                            label: 'Target (Leading)',
+                            data: [4, 4, 4, 4, 4, 4],
+                            backgroundColor: 'rgba(21,209,108,0.07)',
+                            borderColor: 'rgba(21,209,108,0.5)',
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            pointBackgroundColor: 'rgba(21,209,108,0.5)',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 1,
+                            pointRadius: 4
                         }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(ctx) {
-                                return ' ' + ctx.dataset.label + ': ' + ctx.parsed.r + ' / 5';
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: "'Noto Sans', sans-serif", size: 12 }, color: '#333', padding: 20 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.r + ' / 5'; }
                             }
                         }
-                    }
-                },
-                scales: {
-                    r: {
-                        min: 0,
-                        max: 5,
-                        ticks: {
-                            stepSize: 1,
-                            font: { family: "'Noto Sans', sans-serif", size: 11 },
-                            color: '#888',
-                            backdropColor: 'transparent'
-                        },
-                        grid: { color: 'rgba(0,0,0,0.08)' },
-                        angleLines: { color: 'rgba(0,0,0,0.08)' },
-                        pointLabels: {
-                            font: { family: "'Noto Sans', sans-serif", size: 12, weight: '600' },
-                            color: '#083161'
+                    },
+                    scales: {
+                        r: {
+                            min: 0, max: 5,
+                            ticks: { stepSize: 1, font: { family: "'Noto Sans', sans-serif", size: 11 }, color: '#999', backdropColor: 'transparent' },
+                            grid: { color: 'rgba(0,0,0,0.07)' },
+                            angleLines: { color: 'rgba(0,0,0,0.07)' },
+                            pointLabels: { font: { family: "'Noto Sans', sans-serif", size: 12, weight: '600' }, color: '#083161' }
                         }
                     }
                 }
-            }
-        });
-    }
+            });
+        }
 
-    // ============================================================
-    // HUBSPOT FORM CALLBACK HOOK
-    // When your HubSpot form is connected, add this to the onFormSubmitted:
-    //   tciCloseModal(); tciShowResults();
-    // ============================================================
+        /* --------------------------------------------------
+           HubSpot form hook — add to your onFormSubmitted:
+               tciCloseModal(); tciShowResults();
+        -------------------------------------------------- */
 
-})();
-</script>
+    }());
+    </script>
+
+</body>
+</html>
