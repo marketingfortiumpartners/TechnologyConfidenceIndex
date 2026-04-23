@@ -415,79 +415,18 @@
             box-shadow: 0 6px 20px rgba(32, 70, 181, 0.3);
         }
 
-        /* ---- Modal ---- */
-        .modal-overlay {
+        /* ---- Email confirmation notice ---- */
+        .email-sent-notice {
+            background: #e6faf0;
+            border: 1px solid #15d16c;
+            border-radius: 6px;
+            padding: 14px 20px;
+            margin: 0 0 24px;
+            color: #0d7a40;
+            font-size: 0.92em;
+            text-align: center;
             display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.72);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
         }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            padding: 44px;
-            border-radius: 8px;
-            max-width: 560px;
-            width: 92%;
-            max-height: 92vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 24px 64px rgba(0,0,0,0.28);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 18px;
-            background: none;
-            border: none;
-            font-size: 1.9em;
-            color: #aaa;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .modal-close:hover { color: #333; }
-
-        .modal-box h2 {
-            font-size: 1.7em;
-            color: #083161;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .modal-box p {
-            color: #666;
-            font-size: 1em;
-            margin-bottom: 26px;
-            line-height: 1.65;
-        }
-
-        /* Temp reveal button inside modal (replace with HubSpot form) */
-        .modal-reveal-btn {
-            background: #2046b5;
-            color: #fff;
-            border: none;
-            padding: 16px 40px;
-            font-size: 1.05em;
-            font-weight: 700;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-            font-family: 'Noto Sans', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: background 0.2s;
-        }
-
-        .modal-reveal-btn:hover { background: #083161; }
 
         /* ---- Results Section ---- */
         .tci-results {
@@ -872,7 +811,7 @@
         /* ---- Print ---- */
         @media print {
             .page-header, .tci-hero, form, .live-score-bar,
-            .submit-btn, .pdf-btn, .modal-overlay, .cta-section { display: none !important; }
+            .submit-btn, .pdf-btn, .cta-section { display: none !important; }
             .tci-results { display: block !important; margin-top: 0 !important; }
         }
 
@@ -1163,42 +1102,10 @@
             <button type="submit" class="submit-btn">Get My Technology Confidence Index Report &rarr;</button>
         </form>
 
-        <!-- ===== MODAL ===== -->
-        <div class="modal-overlay" id="tciModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="modal-box">
-                <button class="modal-close" onclick="tciCloseModal()" aria-label="Close">&times;</button>
-                <h2 id="modalTitle">Your TCI Results Are Ready</h2>
-                <p>Confirm your details below to receive your full Technology Confidence Index report and personalized recommendations. A Fortium Partners advisor will follow up with insights tailored to your industry and maturity tier.</p>
-
-                <!--
-                    HUBSPOT FORM EMBED
-                    ==================
-                    Replace this button with your HubSpot form embed code.
-                    In the form's onFormSubmitted callback, call:
-                        tciCloseModal(); tciShowResults();
-
-                    Example:
-                    <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
-                    <script>
-                      hbspt.forms.create({
-                        region: "na1",
-                        portalId: "YOUR_PORTAL_ID",
-                        formId: "YOUR_FORM_ID",
-                        onFormSubmitted: function() {
-                          tciCloseModal();
-                          tciShowResults();
-                        }
-                      });
-                    </script>
-                -->
-                <button class="modal-reveal-btn" onclick="tciCloseModal(); tciShowResults();">
-                    View My TCI Results &rarr;
-                </button>
-            </div>
-        </div>
-
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
+
+            <div class="email-sent-notice" id="emailSentNotice"></div>
 
             <button onclick="window.print()" class="pdf-btn">&#128196; Download PDF Report (Print to PDF)</button>
 
@@ -1485,6 +1392,35 @@
         }
 
         /* --------------------------------------------------
+           HUBSPOT SUBMISSION (background, no modal)
+        -------------------------------------------------- */
+        function submitToHubSpot() {
+            var total = 0;
+            for (var q = 1; q <= 6; q++) total += (SCORES[q] || 0);
+            var tier = getTier(total);
+
+            var payload = {
+                fields: [
+                    { name: 'firstname', value: document.getElementById('tciFirstName').value.trim() },
+                    { name: 'lastname',  value: document.getElementById('tciLastName').value.trim() },
+                    { name: 'email',     value: document.getElementById('tciEmail').value.trim() },
+                    { name: 'company',   value: document.getElementById('tciCompany').value.trim() },
+                    { name: 'jobtitle',  value: document.getElementById('tciTitle').value }
+                ],
+                context: {
+                    pageUri: window.location.href,
+                    pageName: document.title
+                }
+            };
+
+            fetch('https://api.hsforms.com/submissions/v3/integration/submit/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(function () { /* silent fail — do not block user experience */ });
+        }
+
+        /* --------------------------------------------------
            FORM SUBMISSION
         -------------------------------------------------- */
         document.getElementById('tciForm').addEventListener('submit', function (e) {
@@ -1511,18 +1447,8 @@
                 return;
             }
 
-            document.getElementById('tciModal').classList.add('active');
-        });
-
-        /* --------------------------------------------------
-           MODAL
-        -------------------------------------------------- */
-        window.tciCloseModal = function () {
-            document.getElementById('tciModal').classList.remove('active');
-        };
-
-        document.getElementById('tciModal').addEventListener('click', function (e) {
-            if (e.target === this) tciCloseModal();
+            submitToHubSpot();
+            tciShowResults();
         });
 
         /* --------------------------------------------------
@@ -1615,6 +1541,12 @@
             /* Radar chart */
             renderRadar(total);
 
+            /* Email confirmation notice */
+            var userEmail = document.getElementById('tciEmail').value.trim();
+            var notice = document.getElementById('emailSentNotice');
+            notice.textContent = '✓ Your results are shown below. A copy will be sent to ' + userEmail + ' — check your inbox (and spam folder) shortly.';
+            notice.style.display = 'block';
+
             /* Show results */
             var resultsEl = document.getElementById('tciResults');
             resultsEl.style.display = 'block';
@@ -1685,11 +1617,6 @@
                 }
             });
         }
-
-        /* --------------------------------------------------
-           HubSpot form hook — add to your onFormSubmitted:
-               tciCloseModal(); tciShowResults();
-        -------------------------------------------------- */
 
     }());
     </script>
