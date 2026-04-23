@@ -1407,6 +1407,36 @@
         }
 
         /* --------------------------------------------------
+           HUBSPOT SUBMISSION (silent background — triggers your
+           existing automations and internal notifications)
+        -------------------------------------------------- */
+        function submitToHubSpot() {
+            var total = 0;
+            for (var q = 1; q <= 6; q++) total += (SCORES[q] || 0);
+            var tier = getTier(total);
+
+            var payload = {
+                fields: [
+                    { name: 'firstname', value: document.getElementById('tciFirstName').value.trim() },
+                    { name: 'lastname',  value: document.getElementById('tciLastName').value.trim() },
+                    { name: 'email',     value: document.getElementById('tciEmail').value.trim() },
+                    { name: 'company',   value: document.getElementById('tciCompany').value.trim() },
+                    { name: 'jobtitle',  value: document.getElementById('tciTitle').value }
+                ],
+                context: {
+                    pageUri: window.location.href,
+                    pageName: document.title
+                }
+            };
+
+            fetch('https://api.hsforms.com/submissions/v3/integration/submit/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(function () { /* silent fail — do not block user experience */ });
+        }
+
+        /* --------------------------------------------------
            FORM SUBMISSION
         -------------------------------------------------- */
         document.getElementById('tciForm').addEventListener('submit', function (e) {
@@ -1433,6 +1463,7 @@
                 return;
             }
 
+            submitToHubSpot();
             tciShowResults();
         });
 
