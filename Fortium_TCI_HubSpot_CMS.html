@@ -415,18 +415,6 @@
             box-shadow: 0 6px 20px rgba(32, 70, 181, 0.3);
         }
 
-        /* ---- Email confirmation notice ---- */
-        .email-sent-notice {
-            background: #e6faf0;
-            border: 1px solid #15d16c;
-            border-radius: 6px;
-            padding: 14px 20px;
-            margin: 0 0 24px;
-            color: #0d7a40;
-            font-size: 0.92em;
-            text-align: center;
-            display: none;
-        }
 
         /* ---- Results Section ---- */
         .tci-results {
@@ -1105,8 +1093,6 @@
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
 
-            <div class="email-sent-notice" id="emailSentNotice"></div>
-
             <button onclick="window.print()" class="pdf-btn">&#128196; Download PDF Report (Print to PDF)</button>
 
             <!-- Score Header -->
@@ -1392,35 +1378,6 @@
         }
 
         /* --------------------------------------------------
-           HUBSPOT SUBMISSION (background, no modal)
-        -------------------------------------------------- */
-        function submitToHubSpot() {
-            var total = 0;
-            for (var q = 1; q <= 6; q++) total += (SCORES[q] || 0);
-            var tier = getTier(total);
-
-            var payload = {
-                fields: [
-                    { name: 'firstname', value: document.getElementById('tciFirstName').value.trim() },
-                    { name: 'lastname',  value: document.getElementById('tciLastName').value.trim() },
-                    { name: 'email',     value: document.getElementById('tciEmail').value.trim() },
-                    { name: 'company',   value: document.getElementById('tciCompany').value.trim() },
-                    { name: 'jobtitle',  value: document.getElementById('tciTitle').value }
-                ],
-                context: {
-                    pageUri: window.location.href,
-                    pageName: document.title
-                }
-            };
-
-            fetch('https://api.hsforms.com/submissions/v3/integration/submit/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).catch(function () { /* silent fail — do not block user experience */ });
-        }
-
-        /* --------------------------------------------------
            FORM SUBMISSION
         -------------------------------------------------- */
         document.getElementById('tciForm').addEventListener('submit', function (e) {
@@ -1447,7 +1404,6 @@
                 return;
             }
 
-            submitToHubSpot();
             tciShowResults();
         });
 
@@ -1540,12 +1496,6 @@
 
             /* Radar chart */
             renderRadar(total);
-
-            /* Email confirmation notice */
-            var userEmail = document.getElementById('tciEmail').value.trim();
-            var notice = document.getElementById('emailSentNotice');
-            notice.textContent = '✓ Your results are shown below. A copy will be sent to ' + userEmail + ' — check your inbox (and spam folder) shortly.';
-            notice.style.display = 'block';
 
             /* Show results */
             var resultsEl = document.getElementById('tciResults');
