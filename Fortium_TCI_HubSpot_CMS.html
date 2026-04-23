@@ -1119,8 +1119,20 @@
             <button type="submit" class="submit-btn">Get My Technology Confidence Index Report &rarr;</button>
         </form>
 
-        <!-- Hidden HubSpot form container — never shown, submitted programmatically -->
-        <div id="tciHsFormAnchor" style="display:none;position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true"></div>
+        <!-- Hidden form + iframe: submits to HubSpot silently on Get Report click -->
+        <iframe name="hs-sink" style="display:none;" aria-hidden="true"></iframe>
+        <form id="hsHiddenForm"
+              action="https://forms.hubspot.com/uploads/form/v2/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623"
+              method="POST"
+              target="hs-sink"
+              style="display:none;" aria-hidden="true">
+            <input type="hidden" name="firstname"  id="hs_firstname">
+            <input type="hidden" name="lastname"   id="hs_lastname">
+            <input type="hidden" name="email"      id="hs_email">
+            <input type="hidden" name="company"    id="hs_company">
+            <input type="hidden" name="jobtitle"   id="hs_jobtitle">
+            <input type="hidden" name="hs_context" id="hs_context">
+        </form>
 
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
@@ -1410,45 +1422,27 @@
         }
 
         /* --------------------------------------------------
-           HUBSPOT FORM (hidden — uses HubSpot's own embed JS so
-           all automations and internal notifications fire normally)
+           HUBSPOT SUBMISSION — hidden iframe form POST
+           Uses HubSpot's v2 external submission endpoint.
+           Triggers all automations/workflows tied to this form.
         -------------------------------------------------- */
-        var hsFormEl = null;
-
-        (function () {
-            var s = document.createElement('script');
-            s.src = 'https://js.hsforms.net/forms/embed/v2.js';
-            s.onload = function () {
-                if (!window.hbspt) return;
-                hbspt.forms.create({
-                    region: 'na1',
-                    portalId: '500554',
-                    formId: '73f09b52-e74b-44cf-996e-81ad5e2f4623',
-                    target: '#tciHsFormAnchor',
-                    onFormReady: function ($form) {
-                        hsFormEl = $form;
-                    }
-                });
-            };
-            document.head.appendChild(s);
-        }());
+        function getHutk() {
+            var m = document.cookie.match(/hubspotutk=([^;]+)/);
+            return m ? m[1] : '';
+        }
 
         function submitToHubSpot() {
-            if (!hsFormEl) return;
-            var data = {
-                firstname: document.getElementById('tciFirstName').value.trim(),
-                lastname:  document.getElementById('tciLastName').value.trim(),
-                email:     document.getElementById('tciEmail').value.trim(),
-                company:   document.getElementById('tciCompany').value.trim(),
-                jobtitle:  document.getElementById('tciTitle').value
-            };
-            Object.keys(data).forEach(function (name) {
-                var field = hsFormEl.find('[name="' + name + '"]');
-                if (field.length) field.val(data[name]).trigger('change').trigger('input');
+            document.getElementById('hs_firstname').value = document.getElementById('tciFirstName').value.trim();
+            document.getElementById('hs_lastname').value  = document.getElementById('tciLastName').value.trim();
+            document.getElementById('hs_email').value     = document.getElementById('tciEmail').value.trim();
+            document.getElementById('hs_company').value   = document.getElementById('tciCompany').value.trim();
+            document.getElementById('hs_jobtitle').value  = document.getElementById('tciTitle').value;
+            document.getElementById('hs_context').value   = JSON.stringify({
+                hutk:     getHutk(),
+                pageUri:  window.location.href,
+                pageName: document.title
             });
-            setTimeout(function () {
-                hsFormEl.find('[type="submit"]').click();
-            }, 100);
+            document.getElementById('hsHiddenForm').submit();
         }
 
         /* --------------------------------------------------
