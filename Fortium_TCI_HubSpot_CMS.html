@@ -798,37 +798,38 @@
 
         /* ---- Print ---- */
         @media print {
-            /* Force backgrounds (gradients, colors) to print */
+            /* Force ALL backgrounds and colors to print regardless of browser setting */
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-            /* Hide our own UI chrome */
-            .page-header, .tci-hero, form, .live-score-bar,
-            .submit-btn, .pdf-btn, .cta-section { display: none !important; }
+            /* Nuclear option: hide every element on the page... */
+            body * { visibility: hidden !important; }
 
-            /* Hide HubSpot CMS page template elements (global header, nav, chat widget) */
-            header:not(.page-header), nav, #hs-nav-v4, .hs-nav-v4,
-            .header-container-wrapper, .hs-sticky-header,
-            #hs_cos_wrapper_header, .hs-cos-wrapper-type-header,
-            #hubspot-messages-iframe-container,
-            .hs-web-interactives-iframe-wrapper,
-            [id*="hubspot-messages"], [class*="hs-chat"] { display: none !important; }
+            /* ...then reveal only the results section and everything inside it */
+            #tciResults,
+            #tciResults * { visibility: visible !important; }
 
-            /* Show results */
-            .tci-results { display: block !important; margin-top: 0 !important; }
+            /* Pin results to top of page so HubSpot chrome doesn't push it down */
+            body { background: #ffffff !important; }
+            #tciResults {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                padding: 0 40px !important;
+                margin: 0 !important;
+            }
 
-            /* Force the results hero navy box to print with full background */
+            /* Hide the download button inside results */
+            .pdf-btn { visibility: hidden !important; display: none !important; }
+
+            /* Results hero: solid navy box, all text white */
             .results-hero {
                 background: #083161 !important;
                 color: #ffffff !important;
                 border-radius: 4px !important;
-                padding: 40px 44px !important;
             }
-
-            .results-hero h2,
-            .results-hero .results-eyebrow,
-            .results-hero .tier-desc { color: #ffffff !important; }
-
-            .score-circle { border-color: rgba(255,255,255,0.6) !important; }
+            .results-hero * { color: #ffffff !important; }
+            .score-circle { border-color: rgba(255,255,255,0.55) !important; }
         }
 
         /* ---- Responsive ---- */
