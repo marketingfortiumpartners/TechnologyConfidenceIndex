@@ -1119,6 +1119,9 @@
             <button type="submit" class="submit-btn">Get My Technology Confidence Index Report &rarr;</button>
         </form>
 
+        <!-- Hidden HubSpot form container — never shown, submitted programmatically -->
+        <div id="tciHsFormAnchor" style="display:none;position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true"></div>
+
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
 
@@ -1407,33 +1410,45 @@
         }
 
         /* --------------------------------------------------
-           HUBSPOT SUBMISSION (silent background — triggers your
-           existing automations and internal notifications)
+           HUBSPOT FORM (hidden — uses HubSpot's own embed JS so
+           all automations and internal notifications fire normally)
         -------------------------------------------------- */
-        function submitToHubSpot() {
-            var total = 0;
-            for (var q = 1; q <= 6; q++) total += (SCORES[q] || 0);
-            var tier = getTier(total);
+        var hsFormEl = null;
 
-            var payload = {
-                fields: [
-                    { name: 'firstname', value: document.getElementById('tciFirstName').value.trim() },
-                    { name: 'lastname',  value: document.getElementById('tciLastName').value.trim() },
-                    { name: 'email',     value: document.getElementById('tciEmail').value.trim() },
-                    { name: 'company',   value: document.getElementById('tciCompany').value.trim() },
-                    { name: 'jobtitle',  value: document.getElementById('tciTitle').value }
-                ],
-                context: {
-                    pageUri: window.location.href,
-                    pageName: document.title
-                }
+        (function () {
+            var s = document.createElement('script');
+            s.src = 'https://js.hsforms.net/forms/embed/v2.js';
+            s.onload = function () {
+                if (!window.hbspt) return;
+                hbspt.forms.create({
+                    region: 'na1',
+                    portalId: '500554',
+                    formId: '73f09b52-e74b-44cf-996e-81ad5e2f4623',
+                    target: '#tciHsFormAnchor',
+                    onFormReady: function ($form) {
+                        hsFormEl = $form;
+                    }
+                });
             };
+            document.head.appendChild(s);
+        }());
 
-            fetch('https://api.hsforms.com/submissions/v3/integration/submit/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).catch(function () { /* silent fail — do not block user experience */ });
+        function submitToHubSpot() {
+            if (!hsFormEl) return;
+            var data = {
+                firstname: document.getElementById('tciFirstName').value.trim(),
+                lastname:  document.getElementById('tciLastName').value.trim(),
+                email:     document.getElementById('tciEmail').value.trim(),
+                company:   document.getElementById('tciCompany').value.trim(),
+                jobtitle:  document.getElementById('tciTitle').value
+            };
+            Object.keys(data).forEach(function (name) {
+                var field = hsFormEl.find('[name="' + name + '"]');
+                if (field.length) field.val(data[name]).trigger('change').trigger('input');
+            });
+            setTimeout(function () {
+                hsFormEl.find('[type="submit"]').click();
+            }, 100);
         }
 
         /* --------------------------------------------------
