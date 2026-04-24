@@ -13,6 +13,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- HubSpot Forms embed (v2 — renders inline, enables programmatic pre-fill) -->
+    <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
 
     <style>
         /* ============================================================
@@ -708,6 +710,39 @@
             margin: 4px 0 28px;
         }
 
+        /* ---- Save Results card (HubSpot form embed) ---- */
+        .save-results-card {
+            background: #f0f5ff;
+            border: 2px solid #2046b5;
+            border-radius: 8px;
+            padding: 36px 42px;
+            margin-bottom: 28px;
+        }
+
+        .save-results-card h3 {
+            font-size: 1.35em;
+            font-weight: 700;
+            color: #083161;
+            margin-bottom: 8px;
+        }
+
+        .save-results-card .save-sub {
+            color: #555;
+            font-size: 0.97em;
+            margin-bottom: 24px;
+            line-height: 1.65;
+        }
+
+        .save-results-submitted {
+            background: #e6faf0;
+            border: 1px solid #15d16c;
+            border-radius: 6px;
+            padding: 18px 24px;
+            color: #0d7a40;
+            font-weight: 600;
+            font-size: 1.0em;
+        }
+
         /* PDF button */
         .pdf-btn {
             background: #15d16c;
@@ -819,8 +854,8 @@
                 margin: 0 !important;
             }
 
-            /* Hide the download button inside results */
-            .pdf-btn { visibility: hidden !important; display: none !important; }
+            /* Hide the download button and save-results form inside results */
+            .pdf-btn, .save-results-card { visibility: hidden !important; display: none !important; }
 
             /* Results hero: solid navy box, all text white */
             .results-hero {
@@ -1119,21 +1154,6 @@
             <button type="submit" class="submit-btn">Get My Technology Confidence Index Report &rarr;</button>
         </form>
 
-        <!-- Hidden form + iframe: submits to HubSpot silently on Get Report click -->
-        <iframe name="hs-sink" style="display:none;" aria-hidden="true"></iframe>
-        <form id="hsHiddenForm"
-              action="https://forms.hubspot.com/uploads/form/v2/500554/73f09b52-e74b-44cf-996e-81ad5e2f4623"
-              method="POST"
-              target="hs-sink"
-              style="display:none;" aria-hidden="true">
-            <input type="hidden" name="firstname"  id="hs_firstname">
-            <input type="hidden" name="lastname"   id="hs_lastname">
-            <input type="hidden" name="email"      id="hs_email">
-            <input type="hidden" name="company"    id="hs_company">
-            <input type="hidden" name="jobtitle"   id="hs_jobtitle">
-            <input type="hidden" name="hs_context" id="hs_context">
-        </form>
-
         <!-- ===== RESULTS ===== -->
         <div class="tci-results" id="tciResults">
 
@@ -1149,6 +1169,13 @@
                 </div>
                 <div class="tier-badge" id="resultsMaturityBadge">—</div>
                 <p class="tier-desc" id="resultsTierDescription">—</p>
+            </div>
+
+            <!-- Save Results / HubSpot Form -->
+            <div class="save-results-card" id="tciSaveResultsSection">
+                <h3>Save Your Results &amp; Get Expert Follow-Up</h3>
+                <p class="save-sub">Confirm your details below to save your TCI report and connect with a Fortium Partners advisor who will follow up with personalized recommendations based on your maturity tier.</p>
+                <div id="tciHsFormTarget"></div>
             </div>
 
             <!-- Maturity Roadmap -->
@@ -1422,30 +1449,6 @@
         }
 
         /* --------------------------------------------------
-           HUBSPOT SUBMISSION — hidden iframe form POST
-           Uses HubSpot's v2 external submission endpoint.
-           Triggers all automations/workflows tied to this form.
-        -------------------------------------------------- */
-        function getHutk() {
-            var m = document.cookie.match(/hubspotutk=([^;]+)/);
-            return m ? m[1] : '';
-        }
-
-        function submitToHubSpot() {
-            document.getElementById('hs_firstname').value = document.getElementById('tciFirstName').value.trim();
-            document.getElementById('hs_lastname').value  = document.getElementById('tciLastName').value.trim();
-            document.getElementById('hs_email').value     = document.getElementById('tciEmail').value.trim();
-            document.getElementById('hs_company').value   = document.getElementById('tciCompany').value.trim();
-            document.getElementById('hs_jobtitle').value  = document.getElementById('tciTitle').value;
-            document.getElementById('hs_context').value   = JSON.stringify({
-                hutk:     getHutk(),
-                pageUri:  window.location.href,
-                pageName: document.title
-            });
-            document.getElementById('hsHiddenForm').submit();
-        }
-
-        /* --------------------------------------------------
            FORM SUBMISSION
         -------------------------------------------------- */
         document.getElementById('tciForm').addEventListener('submit', function (e) {
@@ -1472,7 +1475,6 @@
                 return;
             }
 
-            submitToHubSpot();
             tciShowResults();
         });
 
@@ -1570,6 +1572,36 @@
             var resultsEl = document.getElementById('tciResults');
             resultsEl.style.display = 'block';
             setTimeout(function () { resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+
+            /* Initialize HubSpot form now that the container is visible */
+            var hsAboutMe = {
+                firstname: document.getElementById('tciFirstName').value.trim(),
+                lastname:  document.getElementById('tciLastName').value.trim(),
+                email:     document.getElementById('tciEmail').value.trim(),
+                company:   document.getElementById('tciCompany').value.trim(),
+                jobtitle:  document.getElementById('tciTitle').value
+            };
+
+            if (window.hbspt) {
+                hbspt.forms.create({
+                    region: 'na1',
+                    portalId: '500554',
+                    formId: '73f09b52-e74b-44cf-996e-81ad5e2f4623',
+                    target: '#tciHsFormTarget',
+                    onFormReady: function ($form) {
+                        Object.keys(hsAboutMe).forEach(function (name) {
+                            $form.find('[name="' + name + '"]')
+                                .val(hsAboutMe[name])
+                                .trigger('change')
+                                .trigger('input');
+                        });
+                    },
+                    onFormSubmitted: function () {
+                        document.getElementById('tciSaveResultsSection').innerHTML =
+                            '<div class="save-results-submitted">&#10003; Your results have been saved. A Fortium Partners advisor will be in touch shortly.</div>';
+                    }
+                });
+            }
         };
 
         /* --------------------------------------------------
