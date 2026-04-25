@@ -1173,8 +1173,8 @@
 
             <!-- Save Results / HubSpot Form -->
             <div class="save-results-card" id="tciSaveResultsSection">
-                <h3>Save Your Results &amp; Get Expert Follow-Up</h3>
-                <p class="save-sub">Confirm your details below to save your TCI report and connect with a Fortium Partners advisor who will follow up with personalized recommendations based on your maturity tier.</p>
+                <h3>One Click to Save Your Results</h3>
+                <p class="save-sub">Your details have been pre-filled from the form above. Just click <strong>Submit</strong> below to save your report and connect with a Fortium Partners advisor who will follow up with personalized recommendations based on your maturity tier.</p>
                 <div id="tciHsFormTarget"></div>
             </div>
 
@@ -1588,13 +1588,21 @@
                     portalId: '500554',
                     formId: '73f09b52-e74b-44cf-996e-81ad5e2f4623',
                     target: '#tciHsFormTarget',
-                    onFormReady: function ($form) {
-                        Object.keys(hsAboutMe).forEach(function (name) {
-                            $form.find('[name="' + name + '"]')
-                                .val(hsAboutMe[name])
-                                .trigger('change')
-                                .trigger('input');
-                        });
+                    onFormReady: function () {
+                        /* Use native DOM events with a short delay — more reliable
+                           than jQuery triggers for HubSpot's form internals */
+                        setTimeout(function () {
+                            var container = document.getElementById('tciHsFormTarget');
+                            if (!container) return;
+                            Object.keys(hsAboutMe).forEach(function (name) {
+                                var input = container.querySelector('[name="' + name + '"]');
+                                if (!input) return;
+                                input.value = hsAboutMe[name];
+                                input.dispatchEvent(new Event('input',  { bubbles: true }));
+                                input.dispatchEvent(new Event('change', { bubbles: true }));
+                                input.dispatchEvent(new Event('blur',   { bubbles: true }));
+                            });
+                        }, 400);
                     },
                     onFormSubmitted: function () {
                         document.getElementById('tciSaveResultsSection').innerHTML =
